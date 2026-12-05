@@ -1,0 +1,106 @@
+apiVersion: operator.openshift.io/v1alpha1
+kind: CertManager
+metadata:
+  creationTimestamp: "2026-12-05T11:41:58Z"
+  finalizers:
+  - cert-manager-operator.operator.openshift.io/cert-manager-controller-deployment
+  - cert-manager-operator.operator.openshift.io/cert-manager-cainjector-deployment
+  - cert-manager-operator.operator.openshift.io/cert-manager-webhook-deployment
+  generation: 2
+  name: cluster
+  resourceVersion: "3234030"
+  uid: 3ab1b5f6-7e51-4299-bb7e-b77cbb4947f8
+spec:
+  controllerConfig:
+    overrideArgs:
+    - --dns01-recursive-nameservers=1.1.1.1:53,8.8.8.8:53
+    - --dns01-recursive-nameservers-only
+  logLevel: Normal
+  managementState: Managed
+  observedConfig: null
+  operatorLogLevel: Normal
+  unsupportedConfigOverrides: null
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-05T11:42:10Z"
+    reason: AsExpected
+    status: "False"
+    type: cert-manager-cainjector-deploymentDegraded
+  - lastTransitionTime: "2026-12-05T11:42:17Z"
+    reason: AsExpected
+    status: "False"
+    type: cert-manager-webhook-deploymentDegraded
+  - lastTransitionTime: "2026-12-05T11:41:58Z"
+    reason: AsExpected
+    status: "False"
+    type: cert-manager-controller-deploymentDegraded
+  - lastTransitionTime: "2026-12-05T11:41:59Z"
+    message: ""
+    reason: AsExpected
+    status: "False"
+    type: cert-manager-networkpolicy-static-resources-Degraded
+  - lastTransitionTime: "2026-12-05T11:42:23Z"
+    message: Deployment is available
+    reason: AsExpected
+    status: "True"
+    type: cert-manager-controller-deploymentAvailable
+  - lastTransitionTime: "2026-12-05T11:43:53Z"
+    message: Deployment is not progressing
+    reason: AsExpected
+    status: "False"
+    type: cert-manager-controller-deploymentProgressing
+  - lastTransitionTime: "2026-12-05T11:42:01Z"
+    reason: AsExpected
+    status: "False"
+    type: CertManagerAutoApproverDegraded
+  - lastTransitionTime: "2026-12-05T11:42:07Z"
+    message: ""
+    reason: AsExpected
+    status: "False"
+    type: cert-manager-webhook-static-resources-Degraded
+  - lastTransitionTime: "2026-12-05T11:42:04Z"
+    message: ""
+    reason: AsExpected
+    status: "False"
+    type: cert-manager-cainjector-static-resources-Degraded
+  - lastTransitionTime: "2026-12-05T11:42:18Z"
+    message: Deployment is available
+    reason: AsExpected
+    status: "True"
+    type: cert-manager-cainjector-deploymentAvailable
+  - lastTransitionTime: "2026-12-05T11:42:18Z"
+    message: Deployment is not progressing
+    reason: AsExpected
+    status: "False"
+    type: cert-manager-cainjector-deploymentProgressing
+  - lastTransitionTime: "2026-12-05T11:42:29Z"
+    message: Deployment is available
+    reason: AsExpected
+    status: "True"
+    type: cert-manager-webhook-deploymentAvailable
+  - lastTransitionTime: "2026-12-05T11:42:29Z"
+    message: Deployment is not progressing
+    reason: AsExpected
+    status: "False"
+    type: cert-manager-webhook-deploymentProgressing
+  - lastTransitionTime: "2026-12-05T11:42:15Z"
+    message: ""
+    reason: AsExpected
+    status: "False"
+    type: cert-manager-controller-static-resources-Degraded
+  generations:
+  - group: apps
+    lastGeneration: 2
+    name: cert-manager
+    namespace: cert-manager
+    resource: deployments
+  - group: apps
+    lastGeneration: 1
+    name: cert-manager-cainjector
+    namespace: cert-manager
+    resource: deployments
+  - group: apps
+    lastGeneration: 1
+    name: cert-manager-webhook
+    namespace: cert-manager
+    resource: deployments

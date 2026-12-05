@@ -1,0 +1,6 @@
+UTC: 2026-12-05T10:49:15Z
+Command: oc --request-timeout=20s -n cert-manager get deployments -o wide
+
+No resources found in cert-manager namespace.
+
+Exit status: 0

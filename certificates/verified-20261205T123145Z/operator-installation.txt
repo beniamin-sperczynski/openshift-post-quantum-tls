@@ -1,0 +1,8 @@
+NAME                                                                PACKAGE                           SOURCE             CHANNEL
+subscription.operators.coreos.com/openshift-cert-manager-operator   openshift-cert-manager-operator   redhat-operators   stable-v1
+
+NAME                                             CSV                             APPROVAL   APPROVED
+installplan.operators.coreos.com/install-qjmgx   cert-manager-operator.v1.21.0   Manual     true
+
+NAME                                                                       DISPLAY                                       VERSION   RELEASE   REPLACES                        PHASE
+clusterserviceversion.operators.coreos.com/cert-manager-operator.v1.21.0   cert-manager Operator for Red Hat OpenShift   1.21.0              cert-manager-operator.v1.20.1   Succeeded

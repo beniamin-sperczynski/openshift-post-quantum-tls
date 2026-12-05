@@ -1,0 +1,265 @@
+OpenShift 4.22 certificate deployment
+Tested on OpenShift 4.22.22
+
+Run these commands from this certificates directory on a Linux or WSL host with
+oc, OpenSSL 3.5+, cluster access, and Cloudflare access. ROLLOUT-RESULTS.txt
+records what was deployed. This file is the repeatable procedure.
+
+The examples use noreply@redhat.consulting as the ACME email. Change
+issuers.yaml if you use a different address.
+
+Design
+------
+api.demo.redhat.consulting: Let's Encrypt RSA certificate in openshift-config.
+*.apps.demo.redhat.consulting: separate Let's Encrypt RSA certificate in
+openshift-ingress. cert-manager renews both Secrets in place.
+pqc-poc.apps.demo.redhat.consulting: private ML-DSA-65 CA and server certificate,
+TLS 1.3 with X25519MLKEM768, served by the pod through a passthrough Route.
+The pod runs openssl s_server -www. It is a diagnostic server, not a production
+application. It requires the hybrid group and does not fall back to classical
+key exchange. Clients need ML-DSA support and trust in the PoC CA.
+The public certificate manifests do not change the cluster key-exchange settings.
+
+1. Prerequisites and DNS
+------------------------
+Log in with oc and check the cluster:
+
+  oc whoami --show-server
+  oc get clusterversion version
+  oc get clusteroperators
+
+Install the supported cert-manager Operator for Red Hat OpenShift from the
+Operator catalog if it is not already installed. Use its stable channel. Do not
+install a second cert-manager alongside an existing one. Wait for the operator,
+controller, webhook, and cainjector deployments to become available. Check:
+
+  oc get deployments -n cert-manager
+  oc get crd certificates.cert-manager.io clusterissuers.cert-manager.io
+
+operator.yaml provides an OLM subscription on stable-v1 with manual install-plan
+approval. The initial plan was reviewed for cert-manager-operator.v1.21.0.
+Future operator upgrades need approval. Certificate renewal does not.
+Approve only the intended plan after checking its CSV list.
+
+These instructions assume the controller cluster-resource-namespace is
+cert-manager. Check the deployment arguments. Use that namespace for the
+Cloudflare credential Secret if your installation differs.
+
+Cloudflare must be authoritative for redhat.consulting or the delegated zone
+that contains these names. Keep the API, apps wildcard, and pqc-poc records DNS
+only (grey cloud) so TLS reaches OpenShift directly. Keep the existing addresses:
+API to the API load balancer, apps wildcard and pqc-poc to the ingress load
+balancer. An explicit pqc-poc record overrides a wildcard record if one exists.
+
+DNS-01 needs public TXT records, but not public HTTP access to the cluster.
+cert-manager needs outbound HTTPS to ACME and Cloudflare and DNS access.
+Restrictive NetworkPolicies may need changes. If CAA records restrict issuance,
+authorize letsencrypt.org, including issuewild if present.
+
+2. Cloudflare credential
+------------------------
+Create a Cloudflare API token with Zone / DNS / Edit and Zone / Zone / Read,
+limited to redhat.consulting or the actual delegated zone. Do not use a Global
+API Key. Do not commit the token or paste it into a ticket.
+
+Run this on your administration host. The token is entered without echo and is
+not placed in process arguments. Keep shell tracing disabled.
+
+  set +x
+  umask 077
+  token_file=$(mktemp)
+  trap 'rm -f -- "$token_file"' EXIT
+  read -r -s -p 'Cloudflare API token: ' cf_token
+  printf '\n'
+  printf '%s' "$cf_token" > "$token_file"
+  unset cf_token
+  oc -n cert-manager create secret generic cloudflare-api-token \
+    --from-file=api-token="$token_file" --dry-run=client -o yaml | oc apply -f -
+  rm -f -- "$token_file"
+  trap - EXIT
+
+3. Check DNS validation with staging, then issue trusted certificates
+---------------------------------------------------------------------
+  oc apply -f issuers.yaml
+  oc wait --for=condition=Ready clusterissuer/letsencrypt-cloudflare-staging --timeout=180s
+  oc wait --for=condition=Ready clusterissuer/letsencrypt-cloudflare --timeout=180s
+  oc apply -f staging-check.yaml
+  oc -n cert-manager wait --for=condition=Ready certificate/letsencrypt-dns-check --timeout=600s
+
+Do not install the staging certificate on the API or ingress. It is not trusted.
+After staging succeeds:
+
+  oc apply -f platform-certificates.yaml
+  oc -n openshift-config wait --for=condition=Ready certificate/api-letsencrypt --timeout=600s
+  oc -n openshift-ingress wait --for=condition=Ready certificate/ingress-letsencrypt --timeout=600s
+
+If issuance fails, check Certificate, CertificateRequest, Order, and Challenge
+events in the affected namespace. Avoid repeated production issuance attempts.
+
+This cluster uses split DNS. Public TXT records were visible externally, but the
+internal DNS view did not return them. Apply the operator-supported
+cert-manager-dns-patch.json to use 1.1.1.1 and 8.8.8.8 for DNS-01 self-checks:
+
+  oc patch certmanager cluster --type=merge --patch-file=cert-manager-dns-patch.json
+
+Keep any existing controller overrideArgs when adapting this patch elsewhere.
+
+  oc get certificates,certificaterequests,orders,challenges -A
+  oc -n openshift-config describe certificate api-letsencrypt
+  oc -n openshift-ingress describe certificate ingress-letsencrypt
+
+4. Configure the platform after both production certificates are Ready
+----------------------------------------------------------------------
+Save the current configuration for rollback:
+
+  mkdir -p backups
+  oc get apiserver cluster -o yaml > backups/apiserver.yaml
+  oc -n openshift-ingress-operator get ingresscontroller default -o yaml > backups/ingresscontroller.yaml
+
+Edit the API configuration:
+
+  oc edit apiserver cluster
+
+Add this entry under spec.servingCerts.namedCertificates. Keep any other entries
+and all unrelated fields. If this name already has an entry, update it instead
+of adding a duplicate. Do not configure api-int with this certificate.
+
+  spec:
+    servingCerts:
+      namedCertificates:
+        - names:
+            - api.demo.redhat.consulting
+          servingCertificate:
+            name: api-letsencrypt
+
+Configure the ingress Secret reference:
+
+  oc -n openshift-ingress-operator patch ingresscontroller default --type=merge \
+    -p '{"spec":{"defaultCertificate":{"name":"ingress-letsencrypt"}}}'
+
+Watch the rollout and cluster health. The ingress change can restart router pods:
+
+  oc get clusteroperators kube-apiserver ingress authentication console
+  oc -n openshift-ingress rollout status deployment/router-default --timeout=600s
+
+Use an OpenSSL installation with a current public CA trust store. Check the live
+endpoints with SNI and hostname verification:
+
+  openssl s_client -connect api.demo.redhat.consulting:6443 \
+    -servername api.demo.redhat.consulting -verify_hostname api.demo.redhat.consulting \
+    -verify_return_error </dev/null
+  openssl s_client -connect console-openshift-console.apps.demo.redhat.consulting:443 \
+    -servername console-openshift-console.apps.demo.redhat.consulting \
+    -verify_hostname console-openshift-console.apps.demo.redhat.consulting \
+    -verify_return_error </dev/null
+
+If your API load balancer terminates TLS, configure its certificate separately.
+The namedCertificate applies to the kube-apiserver TLS endpoint.
+For rollback, restore only the changed namedCertificates entry and
+defaultCertificate field. Keep other live changes. If defaultCertificate was
+absent, remove the field to return to the operator default. Keep the old Secrets
+until endpoint checks pass.
+
+5. Issue and deploy the private PQC certificate
+----------------------------------------------
+Run this on a trusted host with OpenSSL 3.5+ and ML-DSA-65 support. The script
+prompts for a CA key passphrase. It creates a 365-day private CA on first use,
+then issues a 90-day leaf. Later runs reuse the CA and create a new issuance
+folder. For unattended runs, set PQC_CA_PASSPHRASE_FILE to a mode-0600 file that
+contains the CA passphrase. Do not pass secrets on the command line.
+
+  bash pqc/issue-certificate.sh
+
+Keep pqc/private/ and especially ca.key private and backed up. Do not upload the
+CA private key to the cluster. Record the printed certificate directory:
+
+  issued_dir=/absolute/path/printed/by/the/script
+  oc create namespace pqc-poc --dry-run=client -o yaml | oc apply -f -
+  oc -n pqc-poc create secret generic pqc-poc-tls --type=kubernetes.io/tls \
+    --from-file=tls.crt="$issued_dir/server.crt" \
+    --from-file=tls.key="$issued_dir/server.key" \
+    --dry-run=client -o yaml | oc apply -f -
+
+Use create secret generic as shown. Some older Go-based clients reject ML-DSA
+keys during the client-side parsing done by create secret tls. OpenSSL verifies
+the certificate before upload. cert-manager does not manage this Secret.
+
+6. Build and deploy the diagnostic TLS server
+---------------------------------------------
+This needs OpenShift builds and a configured internal image registry. The Docker
+build checks that the base image's OpenSSL package provides both algorithms. The
+container uses Debian 13 trixie-slim with OpenSSL 3.5 because RHEL 10/UBI10
+requires x86-64-v3 and many virtual clusters expose only x86-64-v2. Debian 13
+ships ML-DSA and runs on the lower baseline. Use a UBI10 base only where every
+schedulable build node supports x86-64-v3. No private keys are included in the
+container build context.
+
+  oc -n pqc-poc new-build --name=pqc-tls --binary --strategy=docker --to=pqc-tls:latest
+  oc -n pqc-poc start-build pqc-tls --from-dir=pqc/container --follow --wait
+  oc apply -f pqc/workload.yaml
+  oc -n pqc-poc rollout status deployment/pqc-poc --timeout=300s
+  oc -n pqc-poc get route pqc-poc
+
+On later builds, reuse the existing BuildConfig and skip new-build. If the
+internal registry is disabled, build and push the Dockerfile to your own
+registry, then replace the Deployment image and add image pull credentials as
+needed. The workload uses the restricted SCC's assigned UID and fsGroup to read
+the mounted Secret. It does not need privileged or anyuid access.
+
+7. Verify both post-quantum operations
+-------------------------------------
+From a compatible OpenSSL client that can resolve and reach the Route:
+
+  openssl s_client -connect pqc-poc.apps.demo.redhat.consulting:443 \
+    -servername pqc-poc.apps.demo.redhat.consulting \
+    -verify_hostname pqc-poc.apps.demo.redhat.consulting \
+    -CAfile pqc/private/ca.crt -verify_return_error \
+    -tls1_3 -groups X25519MLKEM768 -sigalgs mldsa65 </dev/null
+
+RHEL's default crypto policy does not offer ML-DSA, so name mldsa65 explicitly.
+Without it, the server rejects the handshake because no offered signature
+algorithm matches its ML-DSA certificate. Browsers do not yet support ML-DSA
+certificates. This endpoint is for diagnostic TLS clients.
+
+Check certificate verification, the ML-DSA peer signature, and X25519MLKEM768 as
+the negotiated group. Inspect the leaf as well:
+
+  openssl x509 -in "$issued_dir/server.crt" -text -noout
+
+Both its public key and signature algorithm should be ML-DSA-65. TLS 1.3 or an
+AES cipher name alone does not prove PQC. Browser support is separate from root
+trust. Importing the CA cannot add missing ML-DSA protocol support. The normal
+wildcard certificate is not used on this passthrough Route.
+
+8. Renewal
+----------
+cert-manager renews the Let's Encrypt Certificates and writes the same Secrets.
+OpenShift uses those Secrets. Monitor Certificate Ready status,
+status.renewalTime, expiry, and the live endpoints after renewal. Keep the
+Cloudflare token valid and watch for issuance errors and token expiry.
+
+The private PoC has manual renewal. Before 90 days, rerun issue-certificate.sh,
+update pqc-poc-tls from the new printed folder, and restart the diagnostic server:
+
+  oc -n pqc-poc rollout restart deployment/pqc-poc
+  oc -n pqc-poc rollout status deployment/pqc-poc --timeout=300s
+
+Reusing the CA avoids redistributing trust for each leaf renewal. Before CA
+expiry, plan a CA rollover and distribute the new trust anchor.
+
+Validation status
+-----------------
+The procedure was run on OpenShift 4.22.22 on 5 December 2026. The operator
+install, staging check, production issuance, API and ingress activation, ML-DSA
+issuance, image build, and both endpoint checks completed. Results are in
+ROLLOUT-RESULTS.txt and the evidence folders. The completed state is recorded in
+FINAL-BASELINE.txt. A forced production renewal was not run. The staging
+Certificate and Secret were removed after validation; the staging ClusterIssuer
+remains.
+
+References
+----------
+https://cert-manager.io/docs/configuration/acme/dns01/cloudflare/
+https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/security_and_compliance/cert-manager-operator-for-red-hat-openshift
+https://access.redhat.com/security/pqc/openshift
+https://docs.openssl.org/3.5/man7/EVP_PKEY-ML-DSA/

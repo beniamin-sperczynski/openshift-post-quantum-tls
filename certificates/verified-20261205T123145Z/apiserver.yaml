@@ -1,0 +1,27 @@
+apiVersion: config.openshift.io/v1
+kind: APIServer
+metadata:
+  annotations:
+    include.release.openshift.io/ibm-cloud-managed: "true"
+    include.release.openshift.io/self-managed-high-availability: "true"
+    oauth-apiserver.openshift.io/secure-token-storage: "true"
+    release.openshift.io/create-only: "true"
+  creationTimestamp: "2026-10-05T18:36:37Z"
+  generation: 2
+  name: cluster
+  ownerReferences:
+  - apiVersion: config.openshift.io/v1
+    kind: ClusterVersion
+    name: version
+    uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+  resourceVersion: "3237984"
+  uid: 7b668af6-b8aa-4a03-8569-9578bcbd7778
+spec:
+  audit:
+    profile: Default
+  servingCerts:
+    namedCertificates:
+    - names:
+      - api.demo.redhat.consulting
+      servingCertificate:
+        name: api-letsencrypt

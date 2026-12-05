@@ -1,0 +1,8 @@
+UTC: 2026-12-05T10:49:16Z
+Command: getent ahosts api.demo.redhat.consulting
+
+203.0.113.2     STREAM api.demo.redhat.consulting
+203.0.113.2     DGRAM  
+203.0.113.2     RAW    
+
+Exit status: 0

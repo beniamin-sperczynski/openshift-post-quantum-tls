@@ -1,0 +1,70 @@
+Initial baseline: before any change
+Capture: 2026-12-05 10:49:13-10:49:16 UTC
+
+Capture origin: bastion 203.0.113.10, SSH account admin, OpenSSL 3.5.5.
+Evidence directory: baseline-20261205T104913Z. It contains raw transcripts,
+public PEM certificates, certificate details, command exit statuses, and
+SHA256SUMS. The capture uses the existing /home/admin/.kube/config on the
+bastion. Its contents were not copied. No cluster configuration was changed.
+
+Findings
+--------
+1. api.demo.redhat.consulting:6443 already negotiates TLS 1.3 with
+   X25519MLKEM768 when the client offers only that hybrid group.
+   The leaf has an RSA public key and an RSA/SHA-256 certificate signature,
+   issued by OU=openshift, CN=kube-apiserver-lb-signer. The handshake uses
+   rsa_pss_rsae_sha256 authentication. No ML-DSA authentication was observed.
+
+2. console-openshift-console.apps.demo.redhat.consulting:443 also negotiates
+   X25519MLKEM768. It presents an RSA wildcard certificate for
+   *.apps.demo.redhat.consulting, issued by ingress-operator@1791226090.
+
+3. pqc-poc.apps.demo.redhat.consulting:443 negotiates X25519MLKEM768 but presents
+   the same RSA wildcard leaf as the console (same SHA-256 fingerprints). This
+   does not prove that the test application or Route exists. The router can
+   present its default certificate for unmatched SNI. No dedicated ML-DSA
+   certificate was observed.
+
+4. Strict certificate verification fails against the bastion OpenSSL trust store
+   with "self-signed certificate in certificate chain". The leaves are issued by
+   private OpenShift signers, not self-signed. The presented signer certificates
+   have matching issuer and subject names.
+
+Conclusion
+----------
+The starting description "not PQC ready" was too broad. The tested TLS endpoints
+already support hybrid post-quantum key exchange. Authentication was still
+classical RSA, and the certificate chains were not trusted by the bastion
+default trust store. Let's Encrypt addresses public certificate trust. A separate
+ML-DSA test addresses post-quantum authentication.
+
+Authenticated cluster findings
+------------------------------
+- Actual version: 4.22.22, stable-4.22 channel. Upgrade history records
+  completion on 2026-12-03 at 17:47:27 UTC. This replaces the earlier report of
+  4.22.21.
+- ClusterVersion Available=True, Failing=False, Progressing=False.
+- All 34 cluster operators Available=True, Progressing=False, Degraded=False.
+- Nine nodes Ready: three control-plane nodes and six worker-role nodes,
+  including infra1, infra2, and infra3. Kubernetes v1.35.9.
+- APIServer cluster has no custom namedCertificates or explicit
+  tlsSecurityProfile.
+- Default IngressController has no custom defaultCertificate or explicit TLS
+  security profile. It has two available replicas and uses the HostNetwork
+  endpoint strategy for apps.demo.redhat.consulting. Its effective TLS profile
+  has a minimum of TLS 1.2. Separate probes show TLS 1.3 and X25519MLKEM768
+  support. No TLS profile change was made.
+- FeatureGate spec is empty.
+- No deployments in cert-manager, and certificates.cert-manager.io is not
+  served. cert-manager is not available for certificate issuance at this point.
+- Namespace pqc-poc is absent, so the planned Route and application are absent.
+  The TLS response for the PoC hostname is not proof of an application.
+
+Capture completeness and limits
+-------------------------------
+The capture closes the original kubeconfig access gap. Certificate API and PoC
+namespace NotFound errors show that those components were absent, not that
+authentication failed. Strict TLS trust failures describe the private CA chains
+against the bastion trust store. Endpoint tests describe the TLS terminator that
+was reached, not every internal cluster connection or an unseen load balancer
+backend.

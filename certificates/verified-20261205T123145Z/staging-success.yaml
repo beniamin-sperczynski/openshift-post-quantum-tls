@@ -1,0 +1,36 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"cert-manager.io/v1","kind":"Certificate","metadata":{"annotations":{},"name":"letsencrypt-dns-check","namespace":"cert-manager"},"spec":{"dnsNames":["api.demo.redhat.consulting","*.apps.demo.redhat.consulting"],"issuerRef":{"kind":"ClusterIssuer","name":"letsencrypt-cloudflare-staging"},"privateKey":{"algorithm":"RSA","rotationPolicy":"Always","size":2048},"secretName":"letsencrypt-dns-check"}}
+  creationTimestamp: "2026-12-05T11:42:38Z"
+  generation: 1
+  name: letsencrypt-dns-check
+  namespace: cert-manager
+  resourceVersion: "3234877"
+  uid: cf9b5f52-4af6-49d0-8579-9d7f54364d2e
+spec:
+  dnsNames:
+  - api.demo.redhat.consulting
+  - '*.apps.demo.redhat.consulting'
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt-cloudflare-staging
+  privateKey:
+    algorithm: RSA
+    rotationPolicy: Always
+    size: 2048
+  secretName: letsencrypt-dns-check
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-05T11:45:21Z"
+    message: Certificate is up to date and has not expired
+    observedGeneration: 1
+    reason: Ready
+    status: "True"
+    type: Ready
+  notAfter: "2027-02-07T10:46:47Z"
+  notBefore: "2026-12-05T10:46:48Z"
+  renewalTime: "2027-01-17T02:46:47Z"
+  revision: 1

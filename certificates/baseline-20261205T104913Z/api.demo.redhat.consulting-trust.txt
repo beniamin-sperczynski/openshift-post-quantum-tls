@@ -1,0 +1,51 @@
+UTC: 2026-12-05T10:49:16Z
+Command: openssl s_client -connect api.demo.redhat.consulting:6443 -servername api.demo.redhat.consulting -verify_hostname api.demo.redhat.consulting -verify_return_error
+
+Connecting to 203.0.113.2
+depth=1 OU=openshift, CN=kube-apiserver-lb-signer
+verify error:num=19:self-signed certificate in certificate chain
+40E7297B5B7F0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:ssl/statem/statem_clnt.c:2124:
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:CN=api.demo.redhat.consulting
+   i:OU=openshift, CN=kube-apiserver-lb-signer
+   a:PKEY: RSA, 2048 (bit); sigalg: sha256WithRSAEncryption
+   v:NotBefore: Dec  3 13:22:59 2026 GMT; NotAfter: Jan  2 13:23:00 2027 GMT
+ 1 s:OU=openshift, CN=kube-apiserver-lb-signer
+   i:OU=openshift, CN=kube-apiserver-lb-signer
+   a:PKEY: RSA, 2048 (bit); sigalg: sha256WithRSAEncryption
+   v:NotBefore: Oct  5 18:18:06 2026 GMT; NotAfter: Oct  2 18:18:06 2036 GMT
+---
+no peer certificate available
+---
+Acceptable client certificate CA names
+OU=openshift, CN=admin-kubeconfig-signer
+CN=openshift-kube-controller-manager-operator_csr-signer-signer@1791442600
+CN=kube-csr-signer_@1796304170
+CN=openshift-kube-controller-manager-operator_csr-signer-signer@1796305537
+OU=openshift, CN=kube-apiserver-to-kubelet-signer
+CN=openshift-kube-apiserver-operator_kube-apiserver-to-kubelet-signer@1796305492
+OU=openshift, CN=kube-control-plane-signer
+CN=openshift-kube-apiserver-operator_kube-control-plane-signer@1796305492
+OU=openshift, CN=kubelet-bootstrap-kubeconfig-signer
+CN=openshift-kube-apiserver-operator_node-system-admin-signer@1791226001
+CN=openshift-kube-apiserver-operator_aggregator-client-signer@1796304179
+Requested Signature Algorithms: RSA-PSS+SHA256:ECDSA+SHA256:ed25519:RSA-PSS+SHA384:RSA-PSS+SHA512:ECDSA+SHA384:ECDSA+SHA512
+Shared Requested Signature Algorithms: RSA-PSS+SHA256:ECDSA+SHA256:ed25519:RSA-PSS+SHA384:RSA-PSS+SHA512:ECDSA+SHA384:ECDSA+SHA512
+Peer Temp Key: X25519, 253 bits
+---
+SSL handshake has read 2830 bytes and written 347 bytes
+Verification error: self-signed certificate in certificate chain
+---
+New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+Protocol: TLSv1.3
+This TLS version forbids renegotiation.
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 19 (self-signed certificate in certificate chain)
+---
+
+Exit status: 1

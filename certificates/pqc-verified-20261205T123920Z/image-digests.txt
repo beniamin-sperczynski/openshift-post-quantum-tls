@@ -1,0 +1,3 @@
+pqc-poc-65cc5d8fc7-bv7sd	image-registry.openshift-image-registry.svc:5000/pqc-poc/pqc-tls@sha256:af8f0cbf08b71a7723a66559b543967dc167b116788eb04cfc73e1e64ca7ed33
+pqc-tls-1-build	quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:67151539d859c826c910054fede65d5f04c8b628d3fc3299bc7cd3e6a720ff4c
+pqc-tls-2-build	quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:67151539d859c826c910054fede65d5f04c8b628d3fc3299bc7cd3e6a720ff4c

@@ -1,0 +1,30 @@
+# Secrets and credentials
+*.token
+*.key
+*.p12
+*.pfx
+*.jks
+.env
+.env.*
+credentials
+credentials.*
+kubeconfig
+kubeconfig.*
+id_rsa*
+id_ed25519*
+
+# Local private certificate material and pre-change backups
+certificates/pqc/private/
+certificates/backups/
+certificates/before-switch-*/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.py[cod]

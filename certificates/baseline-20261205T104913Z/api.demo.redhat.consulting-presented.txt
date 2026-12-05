@@ -1,0 +1,102 @@
+UTC: 2026-12-05T10:49:16Z
+Command: openssl s_client -connect api.demo.redhat.consulting:6443 -servername api.demo.redhat.consulting -showcerts
+
+Connecting to 203.0.113.2
+depth=1 OU=openshift, CN=kube-apiserver-lb-signer
+verify error:num=19:self-signed certificate in certificate chain
+verify return:1
+depth=1 OU=openshift, CN=kube-apiserver-lb-signer
+verify return:1
+depth=0 CN=api.demo.redhat.consulting
+verify return:1
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:CN=api.demo.redhat.consulting
+   i:OU=openshift, CN=kube-apiserver-lb-signer
+   a:PKEY: RSA, 2048 (bit); sigalg: sha256WithRSAEncryption
+   v:NotBefore: Dec  3 13:22:59 2026 GMT; NotAfter: Jan  2 13:23:00 2027 GMT
+-----BEGIN CERTIFICATE-----
+MIIDfDCCAmSgAwIBAgIIbT/YYxtVzTYwDQYJKoZIhvcNAQELBQAwNzESMBAGA1UE
+CxMJb3BlbnNoaWZ0MSEwHwYDVQQDExhrdWJlLWFwaXNlcnZlci1sYi1zaWduZXIw
+HhcNMjYxMjAzMTMyMjU5WhcNMjcwMTAyMTMyMzAwWjAlMSMwIQYDVQQDExphcGku
+ZGVtby5yZWRoYXQuY29uc3VsdGluZzCCASIwDQYJKoZIhvcNAQEBBQADggEPADCC
+AQoCggEBAMARzP1gmqaFHNZM6Vp1iYV8jWvQT5dNdfAw1Vnq8dcfWr4v7gmGMLy8
+3FbSsgMQcdBn+k0WSO8PhbXJrBVsWaDjg9/0UZ6OwSNKEmTZmhQLMqV5gOsygvM1
+FsTgjoMXL61qLbxPenlVX421HGKf1WAuX0X6D/9scXnGgJj/fLWjRAiZMjIlZZBG
+VNYUWyk0mFn1fyxTE4RKrkwCjlnK9aMDvXz3JqewoWitrFPd9ANHxeBwTnahON3I
+/NSIAO5JayQvgHmi1wM84xXxe0I/becfnuOhCsG6dvEGLGowSCBYM8YKp4qCd7XQ
+j2EmB37yVtNZc2RG6m3ZmBw00P1nz6MCAwEAAaOBnTCBmjAOBgNVHQ8BAf8EBAMC
+BaAwEwYDVR0lBAwwCgYIKwYBBQUHAwEwDAYDVR0TAQH/BAIwADAdBgNVHQ4EFgQU
+sQqxdNTGypu7jJrNf75dgPr4ws8wHwYDVR0jBBgwFoAU2VzTfSaqAdUjEaVGVwDw
+dh8nV6swJQYDVR0RBB4wHIIaYXBpLmRlbW8ucmVkaGF0LmNvbnN1bHRpbmcwDQYJ
+KoZIhvcNAQELBQADggEBAOdamheLreRuEIMcqtDp0U8Krdo080GUQ9mIubueV5wN
+IeT0njc5tkpgMF2xde95FSfuzzPS6GKEeyDTaoXD9cwJ7dCKZNb8ohWeImQx8pp4
+9ukgnStX8ZvmWqqzsb7pn7mrk/hHVa4Z+kEeSMmnIWtU2+x2EeBw1H5QRGkayd5v
+WTzdbWVEzAzYzJ3NLLDIsQ7G0xA+apIvOx7eZtFE+g/4B7HFkf9v42n+4ZbeFx44
+6yJy6q7bmZOf2tORMIDa6LQblDU+Jx2njvOBUN5GMH9ma+DL8rUIVt/eSOqJSpli
+81xTtrZqt2J2d80sWc3fKrdE5MG2FdPQK23+N3h/Ze4=
+-----END CERTIFICATE-----
+ 1 s:OU=openshift, CN=kube-apiserver-lb-signer
+   i:OU=openshift, CN=kube-apiserver-lb-signer
+   a:PKEY: RSA, 2048 (bit); sigalg: sha256WithRSAEncryption
+   v:NotBefore: Oct  5 18:18:06 2026 GMT; NotAfter: Oct  2 18:18:06 2036 GMT
+-----BEGIN CERTIFICATE-----
+MIIDMjCCAhqgAwIBAgIIIIRpiXBEkIswDQYJKoZIhvcNAQELBQAwNzESMBAGA1UE
+CxMJb3BlbnNoaWZ0MSEwHwYDVQQDExhrdWJlLWFwaXNlcnZlci1sYi1zaWduZXIw
+HhcNMjYxMDA1MTgxODA2WhcNMzYxMDAyMTgxODA2WjA3MRIwEAYDVQQLEwlvcGVu
+c2hpZnQxITAfBgNVBAMTGGt1YmUtYXBpc2VydmVyLWxiLXNpZ25lcjCCASIwDQYJ
+KoZIhvcNAQEBBQADggEPADCCAQoCggEBAO3n9Hzo94JYPwsXA/97++Rci3OpNeSE
+UCdp2UShQwtMpsOEPUKYscweC72500OmGWRyrCtF4wwmaObMawwz6K4WsxIJRZ77
+0jeyAlZffYIv3+P8Pc+6351Drp7F9bXiSjAq8eLOW5BgfaC+XpVyxWYMjkCmrJdv
+p5X4CnfzUhhpryp6NcDhqpE4Cgo2PZNAPAQBQFZzuvnvquiVUhffQ0+P9DuYmJEL
+qyLhKPP9jc1Gz+YZRO/M/kENZOp3IiYUUpwMU9j6+4w/KQJIF1tplSpAVU2+Twji
+rk2ym/zYGTjdQUzygDLwmJRaGAmnWmrW1+RJ4IJ3lHj/Yx0uarePElcCAwEAAaNC
+MEAwDgYDVR0PAQH/BAQDAgKkMA8GA1UdEwEB/wQFMAMBAf8wHQYDVR0OBBYEFNlc
+030mqgHVIxGlRlcA8HYfJ1erMA0GCSqGSIb3DQEBCwUAA4IBAQAPwHyPqb9ddQkz
+ZBH8VJD6gJ0zhmP5wm3UrSo+Ztd1KWwF5u1bEIIsfneqcKu0zxdsQ9VOTltg91PQ
+kdqjKrdoYdPNkLqKEjoJ2Pk6tvKa/H4TkjSSCIjKvwObnjzSkPqkF3z9uAUhRRXE
+vn56SpRHAW9NltfH7zfsQuEAKph3FZlU2Bq1250tq7X9bXukFUSMoA6lDJ0joebv
+5iPU7kuN9TrjPx27EmZAoSTUTpQu/Qlv0SKbptkXTfpAei3KkBAxHkoFQPmjV/z+
+LK+5/SX9Ite1E+g848CkC7P9MZErb1Gg+BnynSRquGv4tRKne4ayBrBWlWfHv5Iv
+x7jnLRmr
+-----END CERTIFICATE-----
+---
+Server certificate
+subject=CN=api.demo.redhat.consulting
+issuer=OU=openshift, CN=kube-apiserver-lb-signer
+---
+Acceptable client certificate CA names
+OU=openshift, CN=admin-kubeconfig-signer
+CN=openshift-kube-controller-manager-operator_csr-signer-signer@1791442600
+CN=kube-csr-signer_@1796304170
+CN=openshift-kube-controller-manager-operator_csr-signer-signer@1796305537
+OU=openshift, CN=kube-apiserver-to-kubelet-signer
+CN=openshift-kube-apiserver-operator_kube-apiserver-to-kubelet-signer@1796305492
+OU=openshift, CN=kube-control-plane-signer
+CN=openshift-kube-apiserver-operator_kube-control-plane-signer@1796305492
+OU=openshift, CN=kubelet-bootstrap-kubeconfig-signer
+CN=openshift-kube-apiserver-operator_node-system-admin-signer@1791226001
+CN=openshift-kube-apiserver-operator_aggregator-client-signer@1796304179
+Requested Signature Algorithms: RSA-PSS+SHA256:ECDSA+SHA256:ed25519:RSA-PSS+SHA384:RSA-PSS+SHA512:ECDSA+SHA384:ECDSA+SHA512
+Shared Requested Signature Algorithms: RSA-PSS+SHA256:ECDSA+SHA256:ed25519:RSA-PSS+SHA384:RSA-PSS+SHA512:ECDSA+SHA384:ECDSA+SHA512
+Peer signing digest: SHA256
+Peer signature type: rsa_pss_rsae_sha256
+Peer Temp Key: X25519, 253 bits
+---
+SSL handshake has read 3174 bytes and written 434 bytes
+Verification error: self-signed certificate in certificate chain
+---
+New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+Protocol: TLSv1.3
+Server public key is 2048 bit
+This TLS version forbids renegotiation.
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 19 (self-signed certificate in certificate chain)
+---
+DONE
+
+Exit status: 0

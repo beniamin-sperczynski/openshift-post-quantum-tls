@@ -1,0 +1,6 @@
+UTC: 2026-12-05T10:49:15Z
+Command: oc --request-timeout=20s get certificates.cert-manager.io -A -o wide
+
+error: the server doesn't have a resource type "certificates"
+
+Exit status: 1

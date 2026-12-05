@@ -1,0 +1,3398 @@
+UTC: 2026-12-05T10:49:14Z
+Command: oc --request-timeout=20s get clusteroperators -o yaml
+
+apiVersion: v1
+items:
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      exclude.release.openshift.io/internal-openshift-hosted: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: authentication
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "3156319"
+    uid: 090e316a-cf98-4e8d-a9e4-0553985d5466
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-05T09:57:21Z"
+      message: All is well
+      reason: AsExpected
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-12-03T15:38:09Z"
+      message: 'AuthenticatorCertKeyProgressing: All is well'
+      reason: AsExpected
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-12-05T09:57:21Z"
+      message: All is well
+      reason: AsExpected
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-10-05T18:46:34Z"
+      message: All is well
+      reason: AsExpected
+      status: "True"
+      type: Upgradeable
+    - lastTransitionTime: "2026-10-05T18:46:34Z"
+      reason: NoData
+      status: Unknown
+      type: EvaluationConditionsDetected
+    extension: null
+    relatedObjects:
+    - group: route.openshift.io
+      name: oauth-openshift
+      namespace: openshift-authentication
+      resource: routes
+    - group: ""
+      name: oauth-openshift
+      namespace: openshift-authentication
+      resource: services
+    - group: operator.openshift.io
+      name: cluster
+      resource: authentications
+    - group: config.openshift.io
+      name: cluster
+      resource: authentications
+    - group: config.openshift.io
+      name: cluster
+      resource: infrastructures
+    - group: config.openshift.io
+      name: cluster
+      resource: oauths
+    - group: ""
+      name: openshift-config
+      resource: namespaces
+    - group: ""
+      name: openshift-config-managed
+      resource: namespaces
+    - group: ""
+      name: openshift-authentication
+      resource: namespaces
+    - group: ""
+      name: openshift-authentication-operator
+      resource: namespaces
+    - group: ""
+      name: openshift-ingress
+      resource: namespaces
+    - group: ""
+      name: openshift-oauth-apiserver
+      resource: namespaces
+    versions:
+    - name: operator
+      version: 4.22.22
+    - name: oauth-apiserver
+      version: 4.22.22
+    - name: oauth-openshift
+      version: 4.22.22_openshift
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      capability.openshift.io/name: baremetal
+      include.release.openshift.io/ibm-cloud-managed: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: baremetal
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "3147899"
+    uid: ab760156-77bf-45a4-aa37-66be1074e044
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-03T15:23:57Z"
+      reason: DeployComplete
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-10-05T18:48:08Z"
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-10-05T18:48:08Z"
+      message: metal3 pod, ironic proxy are running
+      reason: DeployComplete
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-10-05T18:48:08Z"
+      status: "True"
+      type: Upgradeable
+    - lastTransitionTime: "2026-10-05T18:48:08Z"
+      status: "False"
+      type: Disabled
+    extension: null
+    relatedObjects:
+    - group: ""
+      name: openshift-machine-api
+      resource: namespaces
+    - group: metal3.io
+      name: ""
+      namespace: openshift-machine-api
+      resource: baremetalhosts
+    - group: metal3.io
+      name: ""
+      resource: provisioning
+    - group: metal3.io
+      name: ""
+      namespace: openshift-machine-api
+      resource: hostfirmwaresettings
+    - group: metal3.io
+      name: ""
+      namespace: openshift-machine-api
+      resource: firmwareschemas
+    - group: metal3.io
+      name: ""
+      namespace: openshift-machine-api
+      resource: preprovisioningimages
+    - group: metal3.io
+      name: ""
+      namespace: openshift-machine-api
+      resource: bmceventsubscriptions
+    - group: metal3.io
+      name: ""
+      namespace: openshift-machine-api
+      resource: hostfirmwarecomponents
+    - group: metal3.io
+      name: ""
+      namespace: openshift-machine-api
+      resource: dataimages
+    - group: metal3.io
+      name: ""
+      namespace: openshift-machine-api
+      resource: hostupdatepolicies
+    - group: rbac.authorization.k8s.io
+      name: cluster-baremetal-operator
+      resource: clusterroles
+    versions:
+    - name: operator
+      version: 4.22.22
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      capability.openshift.io/name: CloudControllerManager
+      exclude.release.openshift.io/internal-openshift-hosted: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: cloud-controller-manager
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "2900968"
+    uid: f4f41cb8-d339-4854-a26b-20863dd8f95e
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-10-05T18:40:12Z"
+      message: Trusted CA Bundle Controller works as expected
+      reason: AsExpected
+      status: "True"
+      type: TrustedCABundleControllerControllerAvailable
+    - lastTransitionTime: "2026-10-05T18:40:12Z"
+      message: Trusted CA Bundle Controller works as expected
+      reason: AsExpected
+      status: "False"
+      type: TrustedCABundleControllerControllerDegraded
+    - lastTransitionTime: "2026-10-05T18:40:12Z"
+      message: Cloud Config Controller works as expected
+      reason: AsExpected
+      status: "True"
+      type: CloudConfigControllerAvailable
+    - lastTransitionTime: "2026-10-05T18:40:12Z"
+      message: Cloud Config Controller works as expected
+      reason: AsExpected
+      status: "False"
+      type: CloudConfigControllerDegraded
+    - lastTransitionTime: "2026-10-05T18:40:12Z"
+      message: Cluster Cloud Controller Manager Operator is available at 4.22.22
+      reason: AsExpected
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-10-05T18:40:12Z"
+      reason: AsExpected
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-10-05T18:40:12Z"
+      reason: AsExpected
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-10-05T18:40:12Z"
+      reason: AsExpected
+      status: "True"
+      type: Upgradeable
+    extension: null
+    relatedObjects:
+    - group: ""
+      name: openshift-cloud-controller-manager-operator
+      resource: namespaces
+    - group: config.openshift.io
+      name: cloud-controller-manager
+      resource: clusteroperators
+    - group: ""
+      name: openshift-cloud-controller-manager
+      resource: namespaces
+    versions:
+    - name: operator
+      version: 4.22.22
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      capability.openshift.io/name: CloudCredential
+      exclude.release.openshift.io/internal-openshift-hosted: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: cloud-credential
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "2908165"
+    uid: 80d380fd-41f0-4c1d-8459-37a07075c9b9
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-10-05T18:36:36Z"
+      message: All is well
+      reason: AsExpected
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-10-05T18:36:36Z"
+      message: All is well
+      reason: AsExpected
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-12-03T15:22:41Z"
+      message: All is well
+      reason: AsExpected
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-10-05T18:36:36Z"
+      status: "True"
+      type: Upgradeable
+    extension: null
+    relatedObjects:
+    - group: cloudcredential.openshift.io
+      name: aws-ebs-csi-driver-operator
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: azure-disk-csi-driver-operator
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: azure-file-csi-driver-operator
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: cloud-credential-operator-gcp-ro-creds
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: cloud-credential-operator-iam-ro
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: operator.openshift.io
+      name: cluster
+      resource: cloudcredentials
+    - group: cloudcredential.openshift.io
+      name: ibm-powervs-block-csi-driver-operator
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: ibm-vpc-block-csi-driver-operator
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: manila-csi-driver-operator
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: manila-csi-drivers
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-azure-cloud-controller-manager
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: ""
+      name: openshift-cloud-credential-operator
+      resource: namespaces
+    - group: cloudcredential.openshift.io
+      name: openshift-cloud-network-config-controller-aws
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-cloud-network-config-controller-azure
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-cloud-network-config-controller-gcp
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-cloud-network-config-controller-openstack
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-gcp-ccm
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-gcp-pd-csi-driver-operator
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-ibm-cloud-controller-manager
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-image-registry
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-image-registry-azure
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-image-registry-gcs
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-image-registry-ibmcos
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-image-registry-ibmcos-powervs
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-image-registry-openstack
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-ingress
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-ingress-azure
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-ingress-gcp
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-ingress-ibmcloud
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-ingress-powervs
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-machine-api-aws
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-machine-api-azure
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-machine-api-gcp
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-machine-api-ibmcloud
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-machine-api-nutanix
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-machine-api-openstack
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-machine-api-powervs
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-machine-api-vsphere
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-network
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-nutanix-cloud-controller-manager
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-openstack-cloud-controller-manager
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-powervs-cloud-controller-manager
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-vmware-vsphere-csi-driver-operator
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-vsphere-cloud-controller-manager
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openshift-vsphere-problem-detector
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    - group: cloudcredential.openshift.io
+      name: openstack-cinder-csi-driver-operator
+      namespace: openshift-cloud-credential-operator
+      resource: credentialsrequests
+    versions:
+    - name: operator
+      version: 4.22.22
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      capability.openshift.io/name: MachineAPI
+      exclude.release.openshift.io/internal-openshift-hosted: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: cluster-autoscaler
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "2906002"
+    uid: dea76e89-5e9f-4357-be1b-17c14791be21
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-10-05T18:48:08Z"
+      message: at version 4.22.22
+      reason: AsExpected
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-03T15:20:08Z"
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-10-05T19:11:15Z"
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-10-05T18:48:08Z"
+      status: "True"
+      type: Upgradeable
+    extension: null
+    relatedObjects:
+    - group: autoscaling.openshift.io
+      name: ""
+      namespace: openshift-machine-api
+      resource: machineautoscalers
+    - group: autoscaling.openshift.io
+      name: ""
+      namespace: openshift-machine-api
+      resource: clusterautoscalers
+    - group: rbac.authorization.k8s.io
+      name: cluster-autoscaler-operator
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: cluster-autoscaler
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: cluster-autoscaler-operator:cluster-reader
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: cluster-autoscaler-operator
+      resource: clusterrolebindings
+    - group: rbac.authorization.k8s.io
+      name: cluster-autoscaler
+      resource: clusterrolebindings
+    - group: ""
+      name: openshift-machine-api
+      resource: namespaces
+    versions:
+    - name: operator
+      version: 4.22.22
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      exclude.release.openshift.io/internal-openshift-hosted: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: config-operator
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "2884379"
+    uid: 104b0bc5-3bda-4ce7-9fff-0f1f2e491009
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-10-05T18:46:33Z"
+      message: All is well
+      reason: AsExpected
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-10-05T18:46:33Z"
+      message: All is well
+      reason: AsExpected
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-10-05T18:46:33Z"
+      message: All is well
+      reason: AsExpected
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-10-05T18:46:33Z"
+      message: All is well
+      reason: AsExpected
+      status: "True"
+      type: Upgradeable
+    - lastTransitionTime: "2026-10-05T18:46:33Z"
+      reason: NoData
+      status: Unknown
+      type: EvaluationConditionsDetected
+    extension: null
+    relatedObjects:
+    - group: operator.openshift.io
+      name: cluster
+      resource: configs
+    - group: ""
+      name: openshift-config
+      resource: namespaces
+    - group: ""
+      name: openshift-config-operator
+      resource: namespaces
+    versions:
+    - name: operator
+      version: 4.22.22
+    - name: feature-gates
+      version: 4.22.22
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      capability.openshift.io/name: Console
+      include.release.openshift.io/hypershift: "true"
+      include.release.openshift.io/ibm-cloud-managed: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: console
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "3156762"
+    uid: 9d02d6e3-1756-45ac-8d1e-774c32203a0e
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-05T09:57:21Z"
+      message: All is well
+      reason: AsExpected
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-12-05T09:57:35Z"
+      message: All is well
+      reason: AsExpected
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-12-05T09:57:28Z"
+      message: All is well
+      reason: AsExpected
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-10-05T19:11:32Z"
+      message: All is well
+      reason: AsExpected
+      status: "True"
+      type: Upgradeable
+    - lastTransitionTime: "2026-10-05T18:46:57Z"
+      reason: NoData
+      status: Unknown
+      type: EvaluationConditionsDetected
+    extension: null
+    relatedObjects:
+    - group: console.openshift.io
+      name: monitoring-plugin
+      resource: consoleplugins
+    - group: ""
+      name: openshift-monitoring
+      resource: namespaces
+    - group: console.openshift.io
+      name: networking-console-plugin
+      resource: consoleplugins
+    - group: ""
+      name: openshift-network-console
+      resource: namespaces
+    - group: console.openshift.io
+      name: odf-client-console
+      resource: consoleplugins
+    - group: ""
+      name: openshift-storage
+      resource: namespaces
+    - group: console.openshift.io
+      name: odf-console
+      resource: consoleplugins
+    - group: oauth.openshift.io
+      name: console
+      resource: oauthclients
+    - group: operator.openshift.io
+      name: cluster
+      resource: consoles
+    - group: config.openshift.io
+      name: cluster
+      resource: consoles
+    - group: config.openshift.io
+      name: cluster
+      resource: infrastructures
+    - group: config.openshift.io
+      name: cluster
+      resource: proxies
+    - group: config.openshift.io
+      name: cluster
+      resource: oauths
+    - group: ""
+      name: openshift-console-operator
+      resource: namespaces
+    - group: ""
+      name: openshift-console
+      resource: namespaces
+    - group: ""
+      name: console-public
+      namespace: openshift-config-managed
+      resource: configmaps
+    - group: rbac.authorization.k8s.io
+      name: console-operator
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: console
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: helm-chartrepos-viewer
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: project-helm-chartrepository-editor
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: console-extensions-reader
+      resource: clusterroles
+    versions:
+    - name: operator
+      version: 4.22.22
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      capability.openshift.io/name: MachineAPI
+      exclude.release.openshift.io/internal-openshift-hosted: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: control-plane-machine-set
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "2901674"
+    uid: d5c0e498-23fc-49fb-9207-0c36ac8dc884
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-10-05T18:48:17Z"
+      message: cluster operator is available
+      reason: AsExpected
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-10-05T18:48:17Z"
+      reason: AsExpected
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-10-05T18:48:17Z"
+      reason: AsExpected
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-10-05T18:48:17Z"
+      message: cluster operator is upgradable
+      reason: AsExpected
+      status: "True"
+      type: Upgradeable
+    extension: null
+    relatedObjects:
+    - group: ""
+      name: openshift-machine-api
+      resource: namespaces
+    - group: machine.openshift.io
+      name: ""
+      resource: controlplanemachinesets
+    - group: machine.openshift.io
+      name: ""
+      resource: machines
+    versions:
+    - name: operator
+      version: 4.22.22
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      capability.openshift.io/name: CSISnapshot
+      include.release.openshift.io/hypershift: "true"
+      include.release.openshift.io/ibm-cloud-managed: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: csi-snapshot-controller
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "3145032"
+    uid: 8cd29163-bea2-4ec0-bae8-b403108c503b
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-10-05T18:48:18Z"
+      message: All is well
+      reason: AsExpected
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-12-03T15:23:17Z"
+      message: 'CSISnapshotControllerProgressing: Deployment is not progressing'
+      reason: AsExpected
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-12-03T13:46:12Z"
+      message: 'CSISnapshotControllerAvailable: Deployment is available'
+      reason: AsExpected
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-10-05T18:48:18Z"
+      message: All is well
+      reason: AsExpected
+      status: "True"
+      type: Upgradeable
+    - lastTransitionTime: "2026-10-05T18:48:18Z"
+      reason: NoData
+      status: Unknown
+      type: EvaluationConditionsDetected
+    extension: null
+    relatedObjects:
+    - group: ""
+      name: openshift-cluster-storage-operator
+      resource: namespaces
+    - group: operator.openshift.io
+      name: cluster
+      resource: csisnapshotcontrollers
+    - group: ""
+      name: csi-snapshot-controller-operator
+      namespace: openshift-cluster-storage-operator
+      resource: serviceaccounts
+    - group: rbac.authorization.k8s.io
+      name: openshift-csi-snapshot-controller-runner
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: csi-snapshot-controller-operator-clusterrole
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: system:openshift:aggregate-snapshots-to-admin
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: system:openshift:aggregate-snapshots-to-view
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: system:openshift:aggregate-snapshots-to-basic-user
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: system:openshift:aggregate-snapshots-to-storage-admin
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: csi-snapshot-controller-operator-clusterrole
+      resource: clusterrolebindings
+    - group: rbac.authorization.k8s.io
+      name: csi-snapshot-controller-runner-operator
+      resource: clusterrolebindings
+    - group: rbac.authorization.k8s.io
+      name: csi-snapshot-controller-operator-role
+      namespace: openshift-cluster-storage-operator
+      resource: roles
+    - group: rbac.authorization.k8s.io
+      name: csi-snapshot-controller-operator-role
+      namespace: openshift-cluster-storage-operator
+      resource: rolebindings
+    - group: rbac.authorization.k8s.io
+      name: extension-apiserver-authentication-reader
+      namespace: kube-system
+      resource: roles
+    - group: rbac.authorization.k8s.io
+      name: csi-snapshot-controller-operator-authentication-reader
+      namespace: kube-system
+      resource: rolebindings
+    versions:
+    - name: operator
+      version: 4.22.22
+    - name: csi-snapshot-controller
+      version: 4.22.22
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      include.release.openshift.io/ibm-cloud-managed: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: dns
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "2927392"
+    uid: a4ae83a5-82ad-4ccc-85e8-dd863f2fd4b0
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-03T13:46:17Z"
+      message: DNS "default" is available.
+      reason: AsExpected
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-03T15:40:54Z"
+      message: Desired and current number of DNSes are equal
+      reason: AsExpected
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-12-03T13:46:17Z"
+      reason: DNSNotDegraded
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-10-05T18:47:27Z"
+      message: 'DNS default is upgradeable: DNS Operator can be upgraded'
+      reason: DNSUpgradeable
+      status: "True"
+      type: Upgradeable
+    extension: null
+    relatedObjects:
+    - group: ""
+      name: openshift-dns-operator
+      resource: namespaces
+    - group: operator.openshift.io
+      name: default
+      resource: dnses
+    - group: rbac.authorization.k8s.io
+      name: openshift-dns-operator
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: openshift-dns-operator
+      resource: clusterrolebindings
+    - group: networking.k8s.io
+      name: ""
+      namespace: openshift-dns-operator
+      resource: networkpolicies
+    - group: ""
+      name: openshift-dns
+      resource: namespaces
+    - group: networking.k8s.io
+      name: ""
+      namespace: openshift-dns
+      resource: networkpolicies
+    versions:
+    - name: operator
+      version: 4.22.22
+    - name: coredns
+      version: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:488104904b27ebdeadc9bcf9770a8defdf8e043e87a803a6e49d9f0ce1fd59f8
+    - name: openshift-cli
+      version: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:dd774d7a11bb59a6500e5f24130cb3fe8e2fa6f15c85b9a44d52e1635b015699
+    - name: kube-rbac-proxy
+      version: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:3e5b089fe79923df868741dace5fd6bef7b126c02ddcb51aba6b5dbc83ae63d2
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      exclude.release.openshift.io/internal-openshift-hosted: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: etcd
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "3144843"
+    uid: f016137d-4b52-41da-b58e-93325d45caa0
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-03T17:44:10Z"
+      message: |-
+        NodeControllerDegraded: All master nodes are ready
+        EtcdMembersDegraded: No unhealthy members found
+      reason: AsExpected
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-12-03T15:02:09Z"
+      message: |-
+        NodeInstallerProgressing: 3 nodes are at revision 13
+        EtcdMembersProgressing: No unstarted etcd members found
+      reason: AsExpected
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-10-05T18:51:33Z"
+      message: |-
+        StaticPodsAvailable: 3 nodes are active; 3 nodes are at revision 13
+        EtcdMembersAvailable: 3 members are available
+      reason: AsExpected
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-10-05T18:46:39Z"
+      message: All is well
+      reason: AsExpected
+      status: "True"
+      type: Upgradeable
+    - lastTransitionTime: "2026-10-05T18:46:39Z"
+      reason: NoData
+      status: Unknown
+      type: EvaluationConditionsDetected
+    extension: null
+    relatedObjects:
+    - group: operator.openshift.io
+      name: cluster
+      resource: etcds
+    - group: ""
+      name: openshift-config
+      resource: namespaces
+    - group: ""
+      name: openshift-config-managed
+      resource: namespaces
+    - group: ""
+      name: openshift-etcd-operator
+      resource: namespaces
+    - group: ""
+      name: openshift-etcd
+      resource: namespaces
+    versions:
+    - name: raw-internal
+      version: 4.22.22
+    - name: operator
+      version: 4.22.22
+    - name: etcd
+      version: 4.22.22
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      capability.openshift.io/name: ImageRegistry
+      include.release.openshift.io/hypershift: "true"
+      include.release.openshift.io/ibm-cloud-managed: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: image-registry
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "3159676"
+    uid: 1087c9ea-4acf-4017-ac3a-887323a8ac39
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-05T10:00:19Z"
+      message: |-
+        NodeCADaemonAvailable: The daemon set node-ca has available replicas
+        Available: The registry is ready
+        ImagePrunerAvailable: Pruner CronJob has been created
+      reason: Ready
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-03T15:38:02Z"
+      message: |-
+        NodeCADaemonProgressing: The daemon set node-ca is deployed
+        Progressing: The registry is ready
+      reason: Ready
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-12-05T10:00:19Z"
+      reason: AsExpected
+      status: "False"
+      type: Degraded
+    extension: null
+    relatedObjects:
+    - group: imageregistry.operator.openshift.io
+      name: cluster
+      resource: configs
+    - group: imageregistry.operator.openshift.io
+      name: cluster
+      resource: imagepruners
+    - group: rbac.authorization.k8s.io
+      name: system:registry
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: registry-registry-role
+      resource: clusterrolebindings
+    - group: rbac.authorization.k8s.io
+      name: openshift-image-registry-pruner
+      resource: clusterrolebindings
+    - group: ""
+      name: openshift-image-registry
+      resource: namespaces
+    versions:
+    - name: operator
+      version: 4.22.22
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      capability.openshift.io/name: Ingress
+      include.release.openshift.io/ibm-cloud-managed: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: ingress
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "3157366"
+    uid: ec444872-7c05-44f3-bb0f-a09fd732818b
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-05T09:57:52Z"
+      message: The "default" ingress controller reports Available=True.
+      reason: IngressAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-05T09:57:52Z"
+      message: desired and current number of IngressControllers are equal
+      reason: AsExpected
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-12-05T09:57:52Z"
+      message: The "default" ingress controller reports Degraded=False.
+      reason: IngressNotDegraded
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-10-05T18:48:11Z"
+      reason: IngressControllersUpgradeable
+      status: "True"
+      type: Upgradeable
+    - lastTransitionTime: "2026-10-05T18:48:11Z"
+      reason: AsExpected
+      status: "False"
+      type: EvaluationConditionsDetected
+    extension: null
+    relatedObjects:
+    - group: ""
+      name: openshift-ingress-operator
+      resource: namespaces
+    - group: operator.openshift.io
+      name: ""
+      namespace: openshift-ingress-operator
+      resource: ingresscontrollers
+    - group: ingress.operator.openshift.io
+      name: ""
+      namespace: openshift-ingress-operator
+      resource: dnsrecords
+    - group: ""
+      name: openshift-ingress
+      resource: namespaces
+    - group: ingress.operator.openshift.io
+      name: ""
+      namespace: openshift-ingress
+      resource: dnsrecords
+    - group: autoscaling
+      name: ""
+      namespace: openshift-ingress
+      resource: horizontalpodautoscalers
+    - group: ""
+      name: openshift-ingress-canary
+      resource: namespaces
+    - group: gateway.networking.k8s.io
+      name: ""
+      resource: gatewayclasses
+    - group: gateway.networking.k8s.io
+      name: ""
+      resource: gateways
+    versions:
+    - name: operator
+      version: 4.22.22
+    - name: ingress-controller
+      version: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:32ae95f570b0cfd4da7038f8fef12e95230b679308409b46d0806fd40fcc295f
+    - name: canary-server
+      version: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a51cc6dc8001055ccf57d2b7523426843ef4eb21b8d3d5d9f419d869fec359fa
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      capability.openshift.io/name: Insights
+      exclude.release.openshift.io/internal-openshift-hosted: "true"
+      include.release.openshift.io/hypershift: "true"
+      include.release.openshift.io/ibm-cloud-managed: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: insights
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "2912825"
+    uid: 8ed32d3c-ddb5-40e8-9bb8-56554dce528a
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-10-05T18:53:09Z"
+      message: Insights works as expected
+      reason: AsExpected
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-10-05T18:57:09Z"
+      message: no available cluster transfer
+      reason: NoClusterTransfer
+      status: "False"
+      type: ClusterTransferAvailable
+    - lastTransitionTime: "2026-10-05T18:53:09Z"
+      message: Insights works as expected
+      reason: AsExpected
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-10-05T18:53:09Z"
+      reason: AsExpected
+      status: "False"
+      type: Disabled
+    - lastTransitionTime: "2026-10-05T18:53:09Z"
+      message: Gathering is enabled
+      reason: AsExpected
+      status: "False"
+      type: GatheringDisabled
+    - lastTransitionTime: "2026-12-03T15:22:23Z"
+      message: Monitoring the cluster
+      reason: AsExpected
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-10-05T18:53:09Z"
+      reason: Succeeded
+      status: "True"
+      type: RemoteConfigurationAvailable
+    - lastTransitionTime: "2026-10-05T18:53:09Z"
+      reason: Succeeded
+      status: "True"
+      type: RemoteConfigurationValid
+    - lastTransitionTime: "2026-12-03T15:26:25Z"
+      message: SCA certs successfully updated
+      reason: Updated
+      status: "True"
+      type: SCAAvailable
+    extension:
+      lastReportTime: "2026-12-03T14:02:41Z"
+    relatedObjects:
+    - group: ""
+      name: openshift-insights
+      resource: namespaces
+    - group: apps
+      name: insights-operator
+      namespace: openshift-insights
+      resource: deployments
+    - group: ""
+      name: pull-secret
+      namespace: openshift-config
+      resource: secrets
+    - group: ""
+      name: support
+      namespace: openshift-config
+      resource: secrets
+    - group: ""
+      name: gather
+      namespace: openshift-insights
+      resource: serviceaccounts
+    - group: ""
+      name: operator
+      namespace: openshift-insights
+      resource: serviceaccounts
+    - group: ""
+      name: metrics
+      namespace: openshift-insights
+      resource: services
+    - group: ""
+      name: service-ca-bundle
+      namespace: openshift-insights
+      resource: configmaps
+    - group: operator.openshift.io
+      name: cluster
+      resource: insightsoperators
+    - group: rbac.authorization.k8s.io
+      name: insights-operator
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: insights-operator-gather
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: insights-runtime-extractor-role
+      resource: clusterroles
+    versions:
+    - name: operator
+      version: 4.22.22
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      exclude.release.openshift.io/internal-openshift-hosted: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: kube-apiserver
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "3146729"
+    uid: df674585-f687-480a-aba3-f8f4e4dd214b
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-03T17:42:50Z"
+      message: 'NodeControllerDegraded: All master nodes are ready'
+      reason: AsExpected
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-12-03T15:07:01Z"
+      message: 'NodeInstallerProgressing: 3 nodes are at revision 17'
+      reason: AsExpected
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-10-05T18:50:23Z"
+      message: 'StaticPodsAvailable: 3 nodes are active; 3 nodes are at revision 17'
+      reason: AsExpected
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-03T18:11:35Z"
+      message: 'KubeletMinorVersionUpgradeable: Kubelet and API server versions are
+        synced.'
+      reason: AsExpected
+      status: "True"
+      type: Upgradeable
+    - lastTransitionTime: "2026-10-05T18:48:33Z"
+      message: All is well
+      reason: AsExpected
+      status: "False"
+      type: EvaluationConditionsDetected
+    extension: null
+    relatedObjects:
+    - group: operator.openshift.io
+      name: cluster
+      resource: kubeapiservers
+    - group: apiextensions.k8s.io
+      name: ""
+      resource: customresourcedefinitions
+    - group: security.openshift.io
+      name: ""
+      resource: securitycontextconstraints
+    - group: ""
+      name: openshift-config
+      resource: namespaces
+    - group: ""
+      name: openshift-config-managed
+      resource: namespaces
+    - group: ""
+      name: openshift-kube-apiserver-operator
+      resource: namespaces
+    - group: ""
+      name: openshift-kube-apiserver
+      resource: namespaces
+    - group: admissionregistration.k8s.io
+      name: ""
+      resource: mutatingwebhookconfigurations
+    - group: admissionregistration.k8s.io
+      name: ""
+      resource: validatingwebhookconfigurations
+    - group: controlplane.operator.openshift.io
+      name: ""
+      namespace: openshift-kube-apiserver
+      resource: podnetworkconnectivitychecks
+    - group: apiserver.openshift.io
+      name: ""
+      resource: apirequestcounts
+    - group: config.openshift.io
+      name: cluster
+      resource: nodes
+    versions:
+    - name: raw-internal
+      version: 4.22.22
+    - name: operator
+      version: 4.22.22
+    - name: kube-apiserver
+      version: 1.35.9
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      exclude.release.openshift.io/internal-openshift-hosted: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: kube-controller-manager
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "3156310"
+    uid: 84d2105d-7c5d-4bf1-a156-f3f1e6fed9f0
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-05T09:57:21Z"
+      message: 'NodeControllerDegraded: All master nodes are ready'
+      reason: AsExpected
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-12-03T15:12:42Z"
+      message: 'NodeInstallerProgressing: 3 nodes are at revision 9'
+      reason: AsExpected
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-10-05T18:52:49Z"
+      message: 'StaticPodsAvailable: 3 nodes are active; 3 nodes are at revision 9'
+      reason: AsExpected
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-10-05T18:46:19Z"
+      message: All is well
+      reason: AsExpected
+      status: "True"
+      type: Upgradeable
+    - lastTransitionTime: "2026-10-05T18:46:18Z"
+      reason: NoData
+      status: Unknown
+      type: EvaluationConditionsDetected
+    extension: null
+    relatedObjects:
+    - group: operator.openshift.io
+      name: cluster
+      resource: kubecontrollermanagers
+    - group: ""
+      name: openshift-config
+      resource: namespaces
+    - group: ""
+      name: openshift-config-managed
+      resource: namespaces
+    - group: ""
+      name: openshift-kube-controller-manager
+      resource: namespaces
+    - group: ""
+      name: openshift-kube-controller-manager-operator
+      resource: namespaces
+    - group: ""
+      name: kube-system
+      resource: namespaces
+    - group: certificates.k8s.io
+      name: ""
+      resource: certificatesigningrequests
+    - group: ""
+      name: ""
+      resource: nodes
+    - group: config.openshift.io
+      name: cluster
+      resource: nodes
+    - group: rbac.authorization.k8s.io
+      name: system:openshift:operator:kube-controller-manager-operator
+      resource: clusterrolebindings
+    versions:
+    - name: raw-internal
+      version: 4.22.22
+    - name: kube-controller-manager
+      version: 1.35.9
+    - name: operator
+      version: 4.22.22
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      exclude.release.openshift.io/internal-openshift-hosted: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: kube-scheduler
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "3024824"
+    uid: dd8e2794-8a80-4bbb-8ed9-0d7dbfe5d913
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-03T17:42:50Z"
+      message: 'NodeControllerDegraded: All master nodes are ready'
+      reason: AsExpected
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-12-03T15:14:00Z"
+      message: 'NodeInstallerProgressing: 3 nodes are at revision 7'
+      reason: AsExpected
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-10-05T18:50:50Z"
+      message: 'StaticPodsAvailable: 3 nodes are active; 3 nodes are at revision 7'
+      reason: AsExpected
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-10-05T18:46:33Z"
+      message: All is well
+      reason: AsExpected
+      status: "True"
+      type: Upgradeable
+    - lastTransitionTime: "2026-10-05T18:46:33Z"
+      reason: NoData
+      status: Unknown
+      type: EvaluationConditionsDetected
+    extension: null
+    relatedObjects:
+    - group: operator.openshift.io
+      name: cluster
+      resource: kubeschedulers
+    - group: config.openshift.io
+      name: ""
+      resource: schedulers
+    - group: ""
+      name: openshift-config
+      resource: namespaces
+    - group: ""
+      name: openshift-config-managed
+      resource: namespaces
+    - group: ""
+      name: openshift-kube-scheduler
+      resource: namespaces
+    - group: ""
+      name: openshift-kube-scheduler-operator
+      resource: namespaces
+    - group: controlplane.operator.openshift.io
+      name: ""
+      namespace: openshift-kube-apiserver
+      resource: podnetworkconnectivitychecks
+    - group: rbac.authorization.k8s.io
+      name: system:openshift:operator:cluster-kube-scheduler-operator
+      resource: clusterrolebindings
+    versions:
+    - name: raw-internal
+      version: 4.22.22
+    - name: kube-scheduler
+      version: 1.35.9
+    - name: operator
+      version: 4.22.22
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      include.release.openshift.io/hypershift: "true"
+      include.release.openshift.io/ibm-cloud-managed: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: kube-storage-version-migrator
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "3146233"
+    uid: 6d01ae5a-f94e-448a-85f6-462577c2e0de
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-10-05T18:46:34Z"
+      message: All is well
+      reason: AsExpected
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-12-05T09:42:07Z"
+      message: 'KubeStorageVersionMigratorProgressing: Deployment is not progressing'
+      reason: AsExpected
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-12-03T13:46:16Z"
+      message: 'KubeStorageVersionMigratorAvailable: Deployment is available'
+      reason: AsExpected
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-10-05T18:46:34Z"
+      message: All is well
+      reason: AsExpected
+      status: "True"
+      type: Upgradeable
+    - lastTransitionTime: "2026-10-05T18:46:34Z"
+      reason: NoData
+      status: Unknown
+      type: EvaluationConditionsDetected
+    extension: null
+    relatedObjects:
+    - group: operator.openshift.io
+      name: cluster
+      resource: kubestorageversionmigrators
+    - group: migration.k8s.io
+      name: ""
+      resource: storageversionmigrations
+    - group: ""
+      name: openshift-kube-storage-version-migrator
+      resource: namespaces
+    - group: ""
+      name: openshift-kube-storage-version-migrator-operator
+      resource: namespaces
+    versions:
+    - name: operator
+      version: 4.22.22
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      capability.openshift.io/name: MachineAPI
+      exclude.release.openshift.io/internal-openshift-hosted: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: machine-api
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "2903577"
+    uid: 97a1b621-6c8b-48ee-b704-7ff6fa213702
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-03T15:18:51Z"
+      reason: AsExpected
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-10-05T19:11:12Z"
+      reason: AsExpected
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-10-05T19:11:12Z"
+      message: 'Cluster Machine API Operator is available at operator: 4.22.22'
+      reason: AsExpected
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-10-05T18:50:04Z"
+      status: "True"
+      type: Upgradeable
+    extension: null
+    relatedObjects:
+    - group: ""
+      name: openshift-machine-api
+      resource: namespaces
+    - group: machine.openshift.io
+      name: ""
+      namespace: openshift-machine-api
+      resource: machines
+    - group: machine.openshift.io
+      name: ""
+      namespace: openshift-machine-api
+      resource: machinesets
+    - group: machine.openshift.io
+      name: ""
+      namespace: openshift-machine-api
+      resource: machinehealthchecks
+    - group: rbac.authorization.k8s.io
+      name: ""
+      namespace: openshift-machine-api
+      resource: roles
+    - group: rbac.authorization.k8s.io
+      name: machine-api-operator
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: machine-api-controllers
+      resource: clusterroles
+    - group: metal3.io
+      name: ""
+      namespace: openshift-machine-api
+      resource: baremetalhosts
+    versions:
+    - name: operator
+      version: 4.22.22
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      exclude.release.openshift.io/internal-openshift-hosted: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: machine-approver
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "2904918"
+    uid: 20cb70ed-f7ad-4322-b8bd-f6116a5322ec
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-10-05T18:48:08Z"
+      message: Cluster Machine Approver is available at 4.22.22
+      reason: AsExpected
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-10-05T18:48:08Z"
+      reason: AsExpected
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-10-05T18:48:08Z"
+      reason: AsExpected
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-10-05T18:48:08Z"
+      reason: AsExpected
+      status: "True"
+      type: Upgradeable
+    extension: null
+    relatedObjects:
+    - group: ""
+      name: openshift-cluster-machine-approver
+      resource: namespaces
+    - group: certificates.k8s.io
+      name: ""
+      resource: certificatesigningrequests
+    versions:
+    - name: operator
+      version: 4.22.22
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      exclude.release.openshift.io/internal-openshift-hosted: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: machine-config
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "3156037"
+    uid: a232dcff-d838-4c4a-b6db-76c30f154ba3
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-03T17:56:51Z"
+      message: Cluster version is 4.22.22
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-12-03T17:56:31Z"
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-10-05T18:47:35Z"
+      message: Cluster has deployed [{operator 4.22.22} {operator-image quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:de4759c749979ab4563827bbf767f7440df7934883bbafb8e6097e2b2a71b342}]
+      reason: AsExpected
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-03T13:49:12Z"
+      reason: AsExpected
+      status: "True"
+      type: Upgradeable
+    - lastTransitionTime: "2026-10-05T18:47:35Z"
+      reason: AsExpected
+      status: "False"
+      type: EvaluationConditionsDetected
+    extension:
+      master: all 3 nodes are at latest configuration rendered-master-d11c90f2c1ba600d6a45eb7cb5b6573e
+      worker: all 6 nodes are at latest configuration rendered-worker-12bf22460940c4de3538c8748fb7db8d
+    relatedObjects:
+    - group: ""
+      name: openshift-machine-config-operator
+      resource: namespaces
+    - group: machineconfiguration.openshift.io
+      name: ""
+      resource: machineconfigpools
+    - group: machineconfiguration.openshift.io
+      name: ""
+      resource: controllerconfigs
+    - group: machineconfiguration.openshift.io
+      name: ""
+      resource: kubeletconfigs
+    - group: machineconfiguration.openshift.io
+      name: ""
+      resource: containerruntimeconfigs
+    - group: machineconfiguration.openshift.io
+      name: ""
+      resource: machineconfigs
+    - group: operator.openshift.io
+      name: ""
+      resource: machineconfigurations
+    - group: ""
+      name: ""
+      resource: nodes
+    - group: ""
+      name: openshift-kni-infra
+      resource: namespaces
+    - group: ""
+      name: openshift-openstack-infra
+      resource: namespaces
+    - group: ""
+      name: openshift-ovirt-infra
+      resource: namespaces
+    - group: ""
+      name: openshift-vsphere-infra
+      resource: namespaces
+    - group: ""
+      name: openshift-nutanix-infra
+      resource: namespaces
+    - group: ""
+      name: openshift-cloud-platform-infra
+      resource: namespaces
+    versions:
+    - name: operator
+      version: 4.22.22
+    - name: operator-image
+      version: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:de4759c749979ab4563827bbf767f7440df7934883bbafb8e6097e2b2a71b342
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      capability.openshift.io/name: marketplace
+      include.release.openshift.io/hypershift: "true"
+      include.release.openshift.io/ibm-cloud-managed: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: marketplace
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "2907186"
+    uid: a6ee60b2-2ec1-4c8b-8b2a-36c7aebbcd2e
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-03T15:21:18Z"
+      message: 'Successfully progressed to release version: 4.22.22'
+      reason: OperatorAvailable
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-10-05T18:47:27Z"
+      message: 'Available release version: 4.22.22'
+      reason: OperatorAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-10-05T18:47:27Z"
+      message: Marketplace is upgradeable
+      reason: OperatorAvailable
+      status: "True"
+      type: Upgradeable
+    - lastTransitionTime: "2026-10-05T18:47:27Z"
+      message: 'Available release version: 4.22.22'
+      reason: OperatorAvailable
+      status: "False"
+      type: Degraded
+    extension: null
+    relatedObjects:
+    - group: ""
+      name: openshift-marketplace
+      resource: namespaces
+    - group: operators.coreos.com
+      name: ""
+      namespace: openshift-marketplace
+      resource: catalogsources
+    versions:
+    - name: operator
+      version: 4.22.22
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      include.release.openshift.io/hypershift: "true"
+      include.release.openshift.io/ibm-cloud-managed: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: monitoring
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "2918194"
+    uid: 9eb20c17-70ae-4089-ad2d-7aaf964753b2
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-10-20T09:21:53Z"
+      message: Successfully rolled out the stack.
+      reason: RollOutDone
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-03T14:50:46Z"
+      message: 'Prometheus is running without persistent storage which can lead to
+        data loss during upgrades and cluster disruptions. Please refer to the official
+        documentation to see how to configure storage for Prometheus: https://docs.openshift.com/container-platform/4.22/observability/monitoring/configuring-the-monitoring-stack.html'
+      reason: PrometheusDataPersistenceNotConfigured
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-12-03T15:32:22Z"
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-10-05T19:28:02Z"
+      status: "True"
+      type: Upgradeable
+    extension: null
+    relatedObjects:
+    - group: ""
+      name: openshift-monitoring
+      resource: namespaces
+    - group: ""
+      name: openshift-user-workload-monitoring
+      resource: namespaces
+    - group: monitoring.coreos.com
+      name: ""
+      resource: servicemonitors
+    - group: monitoring.coreos.com
+      name: ""
+      resource: podmonitors
+    - group: monitoring.coreos.com
+      name: ""
+      resource: prometheusrules
+    - group: monitoring.coreos.com
+      name: ""
+      resource: alertmanagers
+    - group: monitoring.coreos.com
+      name: ""
+      resource: prometheuses
+    - group: monitoring.coreos.com
+      name: ""
+      resource: thanosrulers
+    - group: monitoring.coreos.com
+      name: ""
+      resource: alertmanagerconfigs
+    versions:
+    - name: operator
+      version: 4.22.22
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      include.release.openshift.io/ibm-cloud-managed: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+      network.operator.openshift.io/last-seen-state: '{"DaemonsetStates":[],"DeploymentStates":[],"StatefulsetStates":[],"InstallComplete":true}'
+      network.operator.openshift.io/relatedClusterObjects: ""
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: network
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "3148209"
+    uid: 2a8fb614-fd95-40c7-a200-9d15f8da6922
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-10-20T10:05:40Z"
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-10-05T18:42:44Z"
+      status: "True"
+      type: Upgradeable
+    - lastTransitionTime: "2026-10-05T18:42:45Z"
+      status: "False"
+      type: ManagementStateDegraded
+    - lastTransitionTime: "2026-12-05T09:45:28Z"
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-10-05T18:46:18Z"
+      status: "True"
+      type: Available
+    extension: null
+    relatedObjects:
+    - group: ""
+      name: applied-cluster
+      namespace: openshift-network-operator
+      resource: configmaps
+    - group: apiextensions.k8s.io
+      name: network-attachment-definitions.k8s.cni.cncf.io
+      resource: customresourcedefinitions
+    - group: apiextensions.k8s.io
+      name: ippools.whereabouts.cni.cncf.io
+      resource: customresourcedefinitions
+    - group: apiextensions.k8s.io
+      name: overlappingrangeipreservations.whereabouts.cni.cncf.io
+      resource: customresourcedefinitions
+    - group: apiextensions.k8s.io
+      name: nodeslicepools.whereabouts.cni.cncf.io
+      resource: customresourcedefinitions
+    - group: ""
+      name: openshift-multus
+      resource: namespaces
+    - group: networking.k8s.io
+      name: default-deny
+      namespace: openshift-multus
+      resource: networkpolicies
+    - group: rbac.authorization.k8s.io
+      name: multus
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: multus-ancillary-tools
+      resource: clusterroles
+    - group: ""
+      name: multus
+      namespace: openshift-multus
+      resource: serviceaccounts
+    - group: rbac.authorization.k8s.io
+      name: multus-transient
+      resource: clusterrolebindings
+    - group: ""
+      name: multus-node-identity
+      namespace: openshift-multus
+      resource: serviceaccounts
+    - group: rbac.authorization.k8s.io
+      name: multus-group
+      resource: clusterrolebindings
+    - group: ""
+      name: multus-ancillary-tools
+      namespace: openshift-multus
+      resource: serviceaccounts
+    - group: rbac.authorization.k8s.io
+      name: multus-ancillary-tools
+      resource: clusterrolebindings
+    - group: rbac.authorization.k8s.io
+      name: multus-cluster-readers
+      resource: clusterrolebindings
+    - group: rbac.authorization.k8s.io
+      name: multus-whereabouts
+      resource: clusterrolebindings
+    - group: rbac.authorization.k8s.io
+      name: multus-whereabouts
+      namespace: openshift-multus
+      resource: rolebindings
+    - group: rbac.authorization.k8s.io
+      name: whereabouts-cni
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: whereabouts-cni
+      namespace: openshift-multus
+      resource: roles
+    - group: rbac.authorization.k8s.io
+      name: net-attach-def-project
+      resource: clusterroles
+    - group: ""
+      name: default-cni-sysctl-allowlist
+      namespace: openshift-multus
+      resource: configmaps
+    - group: ""
+      name: cni-copy-resources
+      namespace: openshift-multus
+      resource: configmaps
+    - group: ""
+      name: whereabouts-flatfile-config
+      namespace: openshift-multus
+      resource: configmaps
+    - group: ""
+      name: multus-daemon-config
+      namespace: openshift-multus
+      resource: configmaps
+    - group: apps
+      name: multus
+      namespace: openshift-multus
+      resource: daemonsets
+    - group: apps
+      name: multus-additional-cni-plugins
+      namespace: openshift-multus
+      resource: daemonsets
+    - group: ""
+      name: metrics-daemon-sa
+      namespace: openshift-multus
+      resource: serviceaccounts
+    - group: rbac.authorization.k8s.io
+      name: metrics-daemon-role
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: metrics-daemon-sa-rolebinding
+      resource: clusterrolebindings
+    - group: apps
+      name: network-metrics-daemon
+      namespace: openshift-multus
+      resource: daemonsets
+    - group: monitoring.coreos.com
+      name: monitor-network
+      namespace: openshift-multus
+      resource: servicemonitors
+    - group: ""
+      name: network-metrics-service
+      namespace: openshift-multus
+      resource: services
+    - group: rbac.authorization.k8s.io
+      name: prometheus-k8s
+      namespace: openshift-multus
+      resource: roles
+    - group: rbac.authorization.k8s.io
+      name: prometheus-k8s
+      namespace: openshift-multus
+      resource: rolebindings
+    - group: networking.k8s.io
+      name: network-metrics
+      namespace: openshift-multus
+      resource: networkpolicies
+    - group: ""
+      name: multus-admission-controller
+      namespace: openshift-multus
+      resource: services
+    - group: ""
+      name: multus-ac
+      namespace: openshift-multus
+      resource: serviceaccounts
+    - group: rbac.authorization.k8s.io
+      name: multus-admission-controller-webhook
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: multus-admission-controller-webhook
+      resource: clusterrolebindings
+    - group: admissionregistration.k8s.io
+      name: multus.openshift.io
+      resource: validatingwebhookconfigurations
+    - group: networking.k8s.io
+      name: multus-admission-controller
+      namespace: openshift-multus
+      resource: networkpolicies
+    - group: apps
+      name: multus-admission-controller
+      namespace: openshift-multus
+      resource: deployments
+    - group: monitoring.coreos.com
+      name: monitor-multus-admission-controller
+      namespace: openshift-multus
+      resource: servicemonitors
+    - group: rbac.authorization.k8s.io
+      name: prometheus-k8s
+      namespace: openshift-multus
+      resource: roles
+    - group: rbac.authorization.k8s.io
+      name: prometheus-k8s
+      namespace: openshift-multus
+      resource: rolebindings
+    - group: monitoring.coreos.com
+      name: prometheus-k8s-rules
+      namespace: openshift-multus
+      resource: prometheusrules
+    - group: ""
+      name: openshift-ovn-kubernetes
+      resource: namespaces
+    - group: networking.k8s.io
+      name: default-deny
+      namespace: openshift-ovn-kubernetes
+      resource: networkpolicies
+    - group: apiextensions.k8s.io
+      name: egressfirewalls.k8s.ovn.org
+      resource: customresourcedefinitions
+    - group: apiextensions.k8s.io
+      name: egressips.k8s.ovn.org
+      resource: customresourcedefinitions
+    - group: apiextensions.k8s.io
+      name: egressqoses.k8s.ovn.org
+      resource: customresourcedefinitions
+    - group: apiextensions.k8s.io
+      name: adminpolicybasedexternalroutes.k8s.ovn.org
+      resource: customresourcedefinitions
+    - group: apiextensions.k8s.io
+      name: egressservices.k8s.ovn.org
+      resource: customresourcedefinitions
+    - group: apiextensions.k8s.io
+      name: adminnetworkpolicies.policy.networking.k8s.io
+      resource: customresourcedefinitions
+    - group: apiextensions.k8s.io
+      name: baselineadminnetworkpolicies.policy.networking.k8s.io
+      resource: customresourcedefinitions
+    - group: apiextensions.k8s.io
+      name: ipamclaims.k8s.cni.cncf.io
+      resource: customresourcedefinitions
+    - group: apiextensions.k8s.io
+      name: userdefinednetworks.k8s.ovn.org
+      resource: customresourcedefinitions
+    - group: apiextensions.k8s.io
+      name: clusteruserdefinednetworks.k8s.ovn.org
+      resource: customresourcedefinitions
+    - group: ""
+      name: ovn-kubernetes-node
+      namespace: openshift-ovn-kubernetes
+      resource: serviceaccounts
+    - group: rbac.authorization.k8s.io
+      name: openshift-ovn-kubernetes-node-limited
+      namespace: openshift-ovn-kubernetes
+      resource: roles
+    - group: rbac.authorization.k8s.io
+      name: openshift-ovn-kubernetes-nodes-identity-limited
+      namespace: openshift-ovn-kubernetes
+      resource: rolebindings
+    - group: rbac.authorization.k8s.io
+      name: openshift-ovn-kubernetes-node-limited
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: openshift-ovn-kubernetes-node-identity-limited
+      resource: clusterrolebindings
+    - group: rbac.authorization.k8s.io
+      name: openshift-ovn-kubernetes-kube-rbac-proxy
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: openshift-ovn-kubernetes-node-kube-rbac-proxy
+      resource: clusterrolebindings
+    - group: ""
+      name: ovnkube-config
+      namespace: openshift-ovn-kubernetes
+      resource: configmaps
+    - group: ""
+      name: ovn-kubernetes-control-plane
+      namespace: openshift-ovn-kubernetes
+      resource: serviceaccounts
+    - group: rbac.authorization.k8s.io
+      name: openshift-ovn-kubernetes-control-plane-limited
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: openshift-ovn-kubernetes-control-plane-limited
+      resource: clusterrolebindings
+    - group: rbac.authorization.k8s.io
+      name: openshift-ovn-kubernetes-control-plane-limited
+      namespace: openshift-ovn-kubernetes
+      resource: roles
+    - group: rbac.authorization.k8s.io
+      name: openshift-ovn-kubernetes-control-plane-limited
+      namespace: openshift-ovn-kubernetes
+      resource: rolebindings
+    - group: network.operator.openshift.io
+      name: ovn
+      namespace: openshift-ovn-kubernetes
+      resource: operatorpkis
+    - group: network.operator.openshift.io
+      name: signer
+      namespace: openshift-ovn-kubernetes
+      resource: operatorpkis
+    - group: flowcontrol.apiserver.k8s.io
+      name: openshift-ovn-kubernetes
+      resource: flowschemas
+    - group: rbac.authorization.k8s.io
+      name: openshift-ovn-kubernetes-cluster-reader
+      resource: clusterroles
+    - group: ""
+      name: ovnkube-script-lib
+      namespace: openshift-ovn-kubernetes
+      resource: configmaps
+    - group: rbac.authorization.k8s.io
+      name: openshift-ovn-kubernetes-udn-editor
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: openshift-ovn-kubernetes-udn-viewer
+      resource: clusterroles
+    - group: monitoring.coreos.com
+      name: master-rules
+      namespace: openshift-ovn-kubernetes
+      resource: prometheusrules
+    - group: monitoring.coreos.com
+      name: networking-rules
+      namespace: openshift-ovn-kubernetes
+      resource: prometheusrules
+    - group: ""
+      name: openshift-network-features
+      namespace: openshift-config-managed
+      resource: configmaps
+    - group: admissionregistration.k8s.io
+      name: default-network-annotation
+      resource: validatingadmissionpolicies
+    - group: admissionregistration.k8s.io
+      name: default-network-annotation-binding
+      resource: validatingadmissionpolicybindings
+    - group: admissionregistration.k8s.io
+      name: egressip-mark-annotation-validation
+      resource: validatingadmissionpolicies
+    - group: admissionregistration.k8s.io
+      name: egressip-mark-annotation-validation-binding
+      resource: validatingadmissionpolicybindings
+    - group: monitoring.coreos.com
+      name: monitor-ovn-control-plane-metrics
+      namespace: openshift-ovn-kubernetes
+      resource: servicemonitors
+    - group: ""
+      name: ovn-kubernetes-control-plane
+      namespace: openshift-ovn-kubernetes
+      resource: services
+    - group: monitoring.coreos.com
+      name: monitor-ovn-node
+      namespace: openshift-ovn-kubernetes
+      resource: servicemonitors
+    - group: ""
+      name: ovn-kubernetes-node
+      namespace: openshift-ovn-kubernetes
+      resource: services
+    - group: rbac.authorization.k8s.io
+      name: prometheus-k8s
+      namespace: openshift-ovn-kubernetes
+      resource: roles
+    - group: rbac.authorization.k8s.io
+      name: prometheus-k8s
+      namespace: openshift-ovn-kubernetes
+      resource: rolebindings
+    - group: ""
+      name: openshift-host-network
+      resource: namespaces
+    - group: networking.k8s.io
+      name: default-deny
+      namespace: openshift-host-network
+      resource: networkpolicies
+    - group: ""
+      name: host-network-namespace-quotas
+      namespace: openshift-host-network
+      resource: resourcequotas
+    - group: apps
+      name: ovnkube-control-plane
+      namespace: openshift-ovn-kubernetes
+      resource: deployments
+    - group: apps
+      name: ovnkube-node
+      namespace: openshift-ovn-kubernetes
+      resource: daemonsets
+    - group: admissionregistration.k8s.io
+      name: user-defined-networks-namespace-label
+      resource: validatingadmissionpolicies
+    - group: admissionregistration.k8s.io
+      name: user-defined-networks-namespace-label-binding
+      resource: validatingadmissionpolicybindings
+    - group: ""
+      name: openshift-network-diagnostics
+      resource: namespaces
+    - group: networking.k8s.io
+      name: default-deny
+      namespace: openshift-network-diagnostics
+      resource: networkpolicies
+    - group: ""
+      name: network-diagnostics
+      namespace: openshift-network-diagnostics
+      resource: serviceaccounts
+    - group: rbac.authorization.k8s.io
+      name: network-diagnostics
+      namespace: openshift-network-diagnostics
+      resource: roles
+    - group: rbac.authorization.k8s.io
+      name: network-diagnostics
+      namespace: openshift-network-diagnostics
+      resource: rolebindings
+    - group: rbac.authorization.k8s.io
+      name: network-diagnostics
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: network-diagnostics
+      resource: clusterrolebindings
+    - group: rbac.authorization.k8s.io
+      name: network-diagnostics
+      namespace: kube-system
+      resource: rolebindings
+    - group: ""
+      name: network-check-target
+      namespace: openshift-network-diagnostics
+      resource: serviceaccounts
+    - group: apps
+      name: network-check-source
+      namespace: openshift-network-diagnostics
+      resource: deployments
+    - group: ""
+      name: network-check-source
+      namespace: openshift-network-diagnostics
+      resource: services
+    - group: monitoring.coreos.com
+      name: network-check-source
+      namespace: openshift-network-diagnostics
+      resource: servicemonitors
+    - group: rbac.authorization.k8s.io
+      name: prometheus-k8s
+      namespace: openshift-network-diagnostics
+      resource: roles
+    - group: rbac.authorization.k8s.io
+      name: prometheus-k8s
+      namespace: openshift-network-diagnostics
+      resource: rolebindings
+    - group: apps
+      name: network-check-target
+      namespace: openshift-network-diagnostics
+      resource: daemonsets
+    - group: ""
+      name: network-check-target
+      namespace: openshift-network-diagnostics
+      resource: services
+    - group: networking.k8s.io
+      name: network-check-source
+      namespace: openshift-network-diagnostics
+      resource: networkpolicies
+    - group: networking.k8s.io
+      name: network-check-target
+      namespace: openshift-network-diagnostics
+      resource: networkpolicies
+    - group: rbac.authorization.k8s.io
+      name: openshift-network-public-role
+      namespace: openshift-config-managed
+      resource: roles
+    - group: rbac.authorization.k8s.io
+      name: openshift-network-public-role-binding
+      namespace: openshift-config-managed
+      resource: rolebindings
+    - group: ""
+      name: openshift-network-node-identity
+      resource: namespaces
+    - group: networking.k8s.io
+      name: default-deny
+      namespace: openshift-network-node-identity
+      resource: networkpolicies
+    - group: ""
+      name: network-node-identity
+      namespace: openshift-network-node-identity
+      resource: serviceaccounts
+    - group: rbac.authorization.k8s.io
+      name: network-node-identity
+      resource: clusterrolebindings
+    - group: rbac.authorization.k8s.io
+      name: network-node-identity
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: network-node-identity-leases
+      namespace: openshift-network-node-identity
+      resource: rolebindings
+    - group: rbac.authorization.k8s.io
+      name: network-node-identity-leases
+      namespace: openshift-network-node-identity
+      resource: roles
+    - group: rbac.authorization.k8s.io
+      name: system:openshift:scc:hostnetwork-v2
+      namespace: openshift-network-node-identity
+      resource: rolebindings
+    - group: ""
+      name: ovnkube-identity-cm
+      namespace: openshift-network-node-identity
+      resource: configmaps
+    - group: network.operator.openshift.io
+      name: network-node-identity
+      namespace: openshift-network-node-identity
+      resource: operatorpkis
+    - group: admissionregistration.k8s.io
+      name: network-node-identity.openshift.io
+      resource: validatingwebhookconfigurations
+    - group: apps
+      name: network-node-identity
+      namespace: openshift-network-node-identity
+      resource: daemonsets
+    - group: monitoring.coreos.com
+      name: openshift-network-operator-ipsec-rules
+      namespace: openshift-network-operator
+      resource: prometheusrules
+    - group: admissionregistration.k8s.io
+      name: servicecidrs.openshift.io
+      resource: validatingadmissionpolicies
+    - group: admissionregistration.k8s.io
+      name: servicecidrs-binding
+      resource: validatingadmissionpolicybindings
+    - group: rbac.authorization.k8s.io
+      name: openshift-iptables-alerter
+      resource: clusterroles
+    - group: ""
+      name: iptables-alerter
+      namespace: openshift-network-operator
+      resource: serviceaccounts
+    - group: rbac.authorization.k8s.io
+      name: openshift-iptables-alerter
+      resource: clusterrolebindings
+    - group: ""
+      name: iptables-alerter-script
+      namespace: openshift-network-operator
+      resource: configmaps
+    - group: apps
+      name: iptables-alerter
+      namespace: openshift-network-operator
+      resource: daemonsets
+    - group: networking.k8s.io
+      name: iptables-alerter
+      namespace: openshift-network-operator
+      resource: networkpolicies
+    - group: ""
+      name: openshift-network-console
+      resource: namespaces
+    - group: networking.k8s.io
+      name: default-deny
+      namespace: openshift-network-console
+      resource: networkpolicies
+    - group: ""
+      name: networking-console-plugin
+      namespace: openshift-network-console
+      resource: serviceaccounts
+    - group: ""
+      name: networking-console-plugin
+      namespace: openshift-network-console
+      resource: configmaps
+    - group: apps
+      name: networking-console-plugin
+      namespace: openshift-network-console
+      resource: deployments
+    - group: ""
+      name: networking-console-plugin
+      namespace: openshift-network-console
+      resource: services
+    - group: console.openshift.io
+      name: networking-console-plugin
+      resource: consoleplugins
+    - group: networking.k8s.io
+      name: networking-console-plugin
+      namespace: openshift-network-console
+      resource: networkpolicies
+    - group: ""
+      name: openshift-network-operator
+      resource: namespaces
+    - group: operator.openshift.io
+      name: cluster
+      resource: networks
+    - group: ""
+      name: openshift-cloud-network-config-controller
+      resource: namespaces
+    versions:
+    - name: operator
+      version: 4.22.22
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      capability.openshift.io/name: NodeTuning
+      include.release.openshift.io/hypershift: "true"
+      include.release.openshift.io/ibm-cloud-managed: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: node-tuning
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "3145380"
+    uid: 1c04bb46-be73-468b-beb4-cdb6a19be889
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-05T09:41:31Z"
+      message: Cluster has deployed 9/9 "4.22.22" operands
+      reason: AsExpected
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-03T15:29:17Z"
+      message: Cluster version is "4.22.22"
+      reason: AsExpected
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-10-05T18:49:12Z"
+      message: DaemonSet "tuned" available
+      reason: AsExpected
+      status: "False"
+      type: Degraded
+    extension: null
+    relatedObjects:
+    - group: ""
+      name: openshift-cluster-node-tuning-operator
+      resource: namespaces
+    - group: ""
+      name: cluster-node-tuning-operator
+      namespace: openshift-cluster-node-tuning-operator
+      resource: serviceaccounts
+    - group: rbac.authorization.k8s.io
+      name: cluster-node-tuning-operator
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: cluster-node-tuning-operator
+      resource: clusterrolebindings
+    - group: tuned.openshift.io
+      name: ""
+      namespace: openshift-cluster-node-tuning-operator
+      resource: profiles
+    - group: tuned.openshift.io
+      name: ""
+      namespace: openshift-cluster-node-tuning-operator
+      resource: tuneds
+    - group: apps
+      name: tuned
+      namespace: openshift-cluster-node-tuning-operator
+      resource: daemonsets
+    - group: performance.openshift.io
+      name: ""
+      resource: performanceprofiles
+    versions:
+    - name: operator
+      version: 4.22.22
+    - name: ocp-tuned
+      version: 4.22.22
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      capability.openshift.io/name: OperatorLifecycleManagerV1
+      include.release.openshift.io/self-managed-high-availability: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: olm
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "3146254"
+    uid: 43987cf4-7889-42eb-b7e2-be1fd1b8e8de
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-10-05T18:56:38Z"
+      message: All is well
+      reason: AsExpected
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-12-03T15:35:00Z"
+      message: |-
+        CatalogdDeploymentCatalogdControllerManagerProgressing: Deployment is not progressing
+        OperatorcontrollerDeploymentOperatorControllerControllerManagerProgressing: Deployment is not progressing
+      reason: AsExpected
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-12-05T09:42:10Z"
+      message: |-
+        CatalogdDeploymentCatalogdControllerManagerAvailable: Deployment is available
+        OperatorcontrollerDeploymentOperatorControllerControllerManagerAvailable: Deployment is available
+      reason: AsExpected
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-10-05T18:47:08Z"
+      message: All is well
+      reason: AsExpected
+      status: "True"
+      type: Upgradeable
+    - lastTransitionTime: "2026-10-05T18:47:08Z"
+      reason: NoData
+      status: Unknown
+      type: EvaluationConditionsDetected
+    extension: null
+    relatedObjects:
+    - group: ""
+      name: openshift-catalogd
+      resource: namespaces
+    - group: networking.k8s.io
+      name: catalogd-controller-manager
+      namespace: openshift-catalogd
+      resource: networkpolicies
+    - group: networking.k8s.io
+      name: catalogd-default-deny-all-traffic
+      namespace: openshift-catalogd
+      resource: networkpolicies
+    - group: policy
+      name: catalogd-controller-manager
+      namespace: openshift-catalogd
+      resource: poddisruptionbudgets
+    - group: ""
+      name: catalogd-controller-manager
+      namespace: openshift-catalogd
+      resource: serviceaccounts
+    - group: ""
+      name: catalogd-trusted-ca-bundle
+      namespace: openshift-catalogd
+      resource: configmaps
+    - group: apiextensions.k8s.io
+      name: clustercatalogs.olm.operatorframework.io
+      resource: customresourcedefinitions
+    - group: rbac.authorization.k8s.io
+      name: catalogd-manager-role
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: catalogd-metrics-reader
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: catalogd-proxy-role
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: catalogd-manager-rolebinding
+      resource: clusterrolebindings
+    - group: rbac.authorization.k8s.io
+      name: catalogd-proxy-rolebinding
+      resource: clusterrolebindings
+    - group: rbac.authorization.k8s.io
+      name: catalogd-manager-role
+      namespace: openshift-config
+      resource: roles
+    - group: rbac.authorization.k8s.io
+      name: catalogd-manager-role
+      namespace: openshift-catalogd
+      resource: roles
+    - group: rbac.authorization.k8s.io
+      name: catalogd-leader-election-role
+      namespace: openshift-catalogd
+      resource: roles
+    - group: rbac.authorization.k8s.io
+      name: catalogd-metrics-monitor-role
+      namespace: openshift-catalogd
+      resource: roles
+    - group: rbac.authorization.k8s.io
+      name: catalogd-manager-rolebinding
+      namespace: openshift-config
+      resource: rolebindings
+    - group: rbac.authorization.k8s.io
+      name: catalogd-leader-election-rolebinding
+      namespace: openshift-catalogd
+      resource: rolebindings
+    - group: rbac.authorization.k8s.io
+      name: catalogd-manager-rolebinding
+      namespace: openshift-catalogd
+      resource: rolebindings
+    - group: rbac.authorization.k8s.io
+      name: catalogd-metrics-monitor-rolebinding
+      namespace: openshift-catalogd
+      resource: rolebindings
+    - group: ""
+      name: catalogd-service
+      namespace: openshift-catalogd
+      resource: services
+    - group: apps
+      name: catalogd-controller-manager
+      namespace: openshift-catalogd
+      resource: deployments
+    - group: olm.operatorframework.io
+      name: openshift-certified-operators
+      resource: clustercatalogs
+    - group: olm.operatorframework.io
+      name: openshift-community-operators
+      resource: clustercatalogs
+    - group: olm.operatorframework.io
+      name: openshift-redhat-operators
+      resource: clustercatalogs
+    - group: admissionregistration.k8s.io
+      name: catalogd-mutating-webhook-configuration
+      resource: mutatingwebhookconfigurations
+    - group: monitoring.coreos.com
+      name: catalogd-metrics-monitor
+      namespace: openshift-catalogd
+      resource: servicemonitors
+    - group: ""
+      name: openshift-operator-controller
+      resource: namespaces
+    - group: networking.k8s.io
+      name: operator-controller-default-deny-all-traffic
+      namespace: openshift-operator-controller
+      resource: networkpolicies
+    - group: networking.k8s.io
+      name: operator-controller-controller-manager
+      namespace: openshift-operator-controller
+      resource: networkpolicies
+    - group: policy
+      name: operator-controller-controller-manager
+      namespace: openshift-operator-controller
+      resource: poddisruptionbudgets
+    - group: ""
+      name: operator-controller-controller-manager
+      namespace: openshift-operator-controller
+      resource: serviceaccounts
+    - group: ""
+      name: operator-controller-trusted-ca-bundle
+      namespace: openshift-operator-controller
+      resource: configmaps
+    - group: apiextensions.k8s.io
+      name: clusterextensions.olm.operatorframework.io
+      resource: customresourcedefinitions
+    - group: rbac.authorization.k8s.io
+      name: operator-controller-metrics-reader
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: operator-controller-proxy-role
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: operator-controller-clusterextension-viewer-role
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: operator-controller-manager-role
+      resource: clusterroles
+    - group: rbac.authorization.k8s.io
+      name: operator-controller-proxy-rolebinding
+      resource: clusterrolebindings
+    - group: rbac.authorization.k8s.io
+      name: operator-controller-manager-rolebinding
+      resource: clusterrolebindings
+    - group: rbac.authorization.k8s.io
+      name: operator-controller-manager-role
+      namespace: openshift-config
+      resource: roles
+    - group: rbac.authorization.k8s.io
+      name: operator-controller-leader-election-role
+      namespace: openshift-operator-controller
+      resource: roles
+    - group: rbac.authorization.k8s.io
+      name: operator-controller-metrics-monitor-role
+      namespace: openshift-operator-controller
+      resource: roles
+    - group: rbac.authorization.k8s.io
+      name: operator-controller-manager-role
+      namespace: openshift-operator-controller
+      resource: roles
+    - group: rbac.authorization.k8s.io
+      name: operator-controller-manager-rolebinding
+      namespace: openshift-config
+      resource: rolebindings
+    - group: rbac.authorization.k8s.io
+      name: operator-controller-leader-election-rolebinding
+      namespace: openshift-operator-controller
+      resource: rolebindings
+    - group: rbac.authorization.k8s.io
+      name: operator-controller-manager-rolebinding
+      namespace: openshift-operator-controller
+      resource: rolebindings
+    - group: rbac.authorization.k8s.io
+      name: operator-controller-metrics-monitor-rolebinding
+      namespace: openshift-operator-controller
+      resource: rolebindings
+    - group: ""
+      name: operator-controller-service
+      namespace: openshift-operator-controller
+      resource: services
+    - group: apps
+      name: operator-controller-controller-manager
+      namespace: openshift-operator-controller
+      resource: deployments
+    - group: monitoring.coreos.com
+      name: operator-controller-metrics-monitor
+      namespace: openshift-operator-controller
+      resource: servicemonitors
+    - group: apiextensions.k8s.io
+      name: olms.operator.openshift.io
+      resource: customresourcedefinitions
+    - group: operator.openshift.io
+      name: cluster
+      resource: olms
+    - group: ""
+      name: openshift-cluster-olm-operator
+      resource: namespaces
+    - group: rbac.authorization.k8s.io
+      name: cluster-olm-operator
+      resource: clusterroles
+    - group: ""
+      name: cluster-olm-operator
+      namespace: openshift-cluster-olm-operator
+      resource: serviceaccounts
+    - group: ""
+      name: cluster-olm-operator-metrics
+      namespace: openshift-cluster-olm-operator
+      resource: services
+    - group: rbac.authorization.k8s.io
+      name: cluster-olm-operator-role
+      resource: clusterrolebindings
+    - group: apps
+      name: cluster-olm-operator
+      namespace: openshift-cluster-olm-operator
+      resource: deployments
+    - group: networking.k8s.io
+      name: default-deny-all
+      namespace: openshift-cluster-olm-operator
+      resource: networkpolicies
+    - group: networking.k8s.io
+      name: allow-egress-to-openshift-dns
+      namespace: openshift-cluster-olm-operator
+      resource: networkpolicies
+    - group: networking.k8s.io
+      name: allow-egress-to-api-server
+      namespace: openshift-cluster-olm-operator
+      resource: networkpolicies
+    - group: networking.k8s.io
+      name: allow-metrics-traffic
+      namespace: openshift-cluster-olm-operator
+      resource: networkpolicies
+    versions:
+    - name: operator
+      version: 4.22.22
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      exclude.release.openshift.io/internal-openshift-hosted: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: openshift-apiserver
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "3146377"
+    uid: d263f3c4-5ccb-4d3f-b724-a6989d54d76a
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-03T17:46:13Z"
+      message: All is well
+      reason: AsExpected
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-12-03T15:45:31Z"
+      message: All is well
+      reason: AsExpected
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-12-05T09:42:12Z"
+      message: All is well
+      reason: AsExpected
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-10-05T18:46:43Z"
+      message: All is well
+      reason: AsExpected
+      status: "True"
+      type: Upgradeable
+    - lastTransitionTime: "2026-10-05T18:46:43Z"
+      reason: NoData
+      status: Unknown
+      type: EvaluationConditionsDetected
+    extension: null
+    relatedObjects:
+    - group: operator.openshift.io
+      name: cluster
+      resource: openshiftapiservers
+    - group: ""
+      name: openshift-config
+      resource: namespaces
+    - group: ""
+      name: openshift-config-managed
+      resource: namespaces
+    - group: ""
+      name: openshift-apiserver-operator
+      resource: namespaces
+    - group: ""
+      name: openshift-apiserver
+      resource: namespaces
+    - group: ""
+      name: openshift-etcd-operator
+      resource: namespaces
+    - group: ""
+      name: host-etcd-2
+      namespace: openshift-etcd
+      resource: endpoints
+    - group: controlplane.operator.openshift.io
+      name: ""
+      namespace: openshift-apiserver
+      resource: podnetworkconnectivitychecks
+    - group: apiregistration.k8s.io
+      name: v1.apps.openshift.io
+      resource: apiservices
+    - group: apiregistration.k8s.io
+      name: v1.authorization.openshift.io
+      resource: apiservices
+    - group: apiregistration.k8s.io
+      name: v1.build.openshift.io
+      resource: apiservices
+    - group: apiregistration.k8s.io
+      name: v1.image.openshift.io
+      resource: apiservices
+    - group: apiregistration.k8s.io
+      name: v1.project.openshift.io
+      resource: apiservices
+    - group: apiregistration.k8s.io
+      name: v1.quota.openshift.io
+      resource: apiservices
+    - group: apiregistration.k8s.io
+      name: v1.route.openshift.io
+      resource: apiservices
+    - group: apiregistration.k8s.io
+      name: v1.security.openshift.io
+      resource: apiservices
+    - group: apiregistration.k8s.io
+      name: v1.template.openshift.io
+      resource: apiservices
+    versions:
+    - name: operator
+      version: 4.22.22
+    - name: openshift-apiserver
+      version: 4.22.22
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      exclude.release.openshift.io/internal-openshift-hosted: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: openshift-controller-manager
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "2922387"
+    uid: 46a4e4e3-7734-451b-b4db-2e869346e8c5
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-10-05T18:46:35Z"
+      message: All is well
+      reason: AsExpected
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-12-03T15:36:04Z"
+      message: All is well
+      reason: AsExpected
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-10-05T18:50:38Z"
+      message: All is well
+      reason: AsExpected
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-10-05T18:46:42Z"
+      message: All is well
+      reason: AsExpected
+      status: "True"
+      type: Upgradeable
+    - lastTransitionTime: "2026-10-05T18:46:35Z"
+      reason: NoData
+      status: Unknown
+      type: EvaluationConditionsDetected
+    extension: null
+    relatedObjects:
+    - group: operator.openshift.io
+      name: cluster
+      resource: openshiftcontrollermanagers
+    - group: ""
+      name: openshift-config
+      resource: namespaces
+    - group: ""
+      name: openshift-config-managed
+      resource: namespaces
+    - group: ""
+      name: openshift-controller-manager-operator
+      resource: namespaces
+    - group: ""
+      name: openshift-controller-manager
+      resource: namespaces
+    - group: ""
+      name: openshift-route-controller-manager
+      resource: namespaces
+    versions:
+    - name: operator
+      version: 4.22.22
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      capability.openshift.io/name: openshift-samples
+      include.release.openshift.io/ibm-cloud-managed: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: openshift-samples
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "2911889"
+    uid: 5b72f555-09a3-4532-b128-f98700c27e7e
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-10-05T19:00:56Z"
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-10-05T19:01:10Z"
+      message: Samples installation successful at 4.22.22
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-10-05T19:00:56Z"
+      message: Samples installation successful at 4.22.22
+      status: "False"
+      type: Progressing
+    extension: null
+    relatedObjects:
+    - group: samples.operator.openshift.io
+      name: cluster
+      resource: configs
+    - group: ""
+      name: openshift-cluster-samples-operator
+      resource: namespaces
+    - group: template.openshift.io
+      name: ""
+      namespace: openshift
+      resource: templates
+    - group: image.openshift.io
+      name: ""
+      namespace: openshift
+      resource: imagestreams
+    versions:
+    - name: operator
+      version: 4.22.22
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      capability.openshift.io/name: OperatorLifecycleManager
+      include.release.openshift.io/hypershift: "true"
+      include.release.openshift.io/ibm-cloud-managed: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+    creationTimestamp: "2026-10-05T18:36:37Z"
+    generation: 1
+    name: operator-lifecycle-manager
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "3080713"
+    uid: d0490d32-e934-44e1-84d8-264aebd9bb96
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-10-05T18:50:11Z"
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-10-05T18:50:11Z"
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-12-03T15:22:41Z"
+      message: Deployed 4.22.0-202611031655.p2.g89d41cf.assembly.stream.el9-89d41cf
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-12-03T18:56:46Z"
+      status: "True"
+      type: Upgradeable
+    extension: null
+    relatedObjects:
+    - group: operators.coreos.com
+      name: packageserver
+      namespace: openshift-operator-lifecycle-manager
+      resource: clusterserviceversions
+    versions:
+    - name: operator
+      version: 4.22.22
+    - name: operator-lifecycle-manager
+      version: 4.22.0-202611031655.p2.g89d41cf.assembly.stream.el9-89d41cf
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      capability.openshift.io/name: OperatorLifecycleManager
+      include.release.openshift.io/hypershift: "true"
+      include.release.openshift.io/ibm-cloud-managed: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+    creationTimestamp: "2026-10-05T18:36:37Z"
+    generation: 1
+    name: operator-lifecycle-manager-catalog
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "2909912"
+    uid: 1e85c34b-d875-495b-9251-bc11b1ed1104
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-10-05T18:50:03Z"
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-12-03T15:23:49Z"
+      message: Deployed 4.22.0-202611031655.p2.g89d41cf.assembly.stream.el9-89d41cf
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-10-05T18:50:03Z"
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-10-05T18:50:03Z"
+      status: "True"
+      type: Upgradeable
+    extension: null
+    relatedObjects:
+    - group: ""
+      name: openshift-operator-lifecycle-manager
+      resource: namespaces
+    versions:
+    - name: operator
+      version: 4.22.22
+    - name: operator-lifecycle-manager
+      version: 4.22.0-202611031655.p2.g89d41cf.assembly.stream.el9-89d41cf
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      capability.openshift.io/name: OperatorLifecycleManager
+      include.release.openshift.io/hypershift: "true"
+      include.release.openshift.io/ibm-cloud-managed: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+    creationTimestamp: "2026-10-05T18:36:37Z"
+    generation: 1
+    name: operator-lifecycle-manager-packageserver
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "3146640"
+    uid: 922e7475-b3da-4420-9413-628beb953bc2
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-10-05T18:50:11Z"
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-12-05T09:42:47Z"
+      message: ClusterServiceVersion openshift-operator-lifecycle-manager/packageserver
+        observed in phase Succeeded
+      reason: ClusterServiceVersionSucceeded
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-05T09:42:47Z"
+      message: Deployed version 0.0.1-snapshot
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-10-05T18:50:15Z"
+      message: Safe to upgrade
+      status: "True"
+      type: Upgradeable
+    extension: null
+    relatedObjects:
+    - group: ""
+      name: openshift-operator-lifecycle-manager
+      resource: namespaces
+    - group: operators.coreos.com
+      name: packageserver
+      namespace: openshift-operator-lifecycle-manager
+      resource: clusterserviceversions
+    versions:
+    - name: operator
+      version: 4.22.22
+    - name: packageserver
+      version: 0.0.1-snapshot
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      include.release.openshift.io/hypershift: "true"
+      include.release.openshift.io/ibm-cloud-managed: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: service-ca
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "3146281"
+    uid: 03475bd7-d4c9-46de-ba02-f820f3f1d908
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-10-05T18:46:34Z"
+      message: All is well
+      reason: AsExpected
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-12-05T09:42:12Z"
+      message: 'Progressing: All service-ca-operator deployments updated'
+      reason: AsExpected
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-10-05T18:46:36Z"
+      message: All is well
+      reason: AsExpected
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-10-05T18:46:36Z"
+      message: All is well
+      reason: AsExpected
+      status: "True"
+      type: Upgradeable
+    - lastTransitionTime: "2026-10-05T18:46:34Z"
+      reason: NoData
+      status: Unknown
+      type: EvaluationConditionsDetected
+    extension: null
+    relatedObjects:
+    - group: operator.openshift.io
+      name: cluster
+      resource: servicecas
+    - group: ""
+      name: openshift-config
+      resource: namespaces
+    - group: ""
+      name: openshift-config-managed
+      resource: namespaces
+    - group: ""
+      name: openshift-service-ca-operator
+      resource: namespaces
+    - group: ""
+      name: openshift-service-ca
+      resource: namespaces
+    versions:
+    - name: operator
+      version: 4.22.22
+- apiVersion: config.openshift.io/v1
+  kind: ClusterOperator
+  metadata:
+    annotations:
+      capability.openshift.io/name: Storage
+      include.release.openshift.io/hypershift: "true"
+      include.release.openshift.io/ibm-cloud-managed: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-10-05T18:36:36Z"
+    generation: 1
+    name: storage
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+    resourceVersion: "2911428"
+    uid: bf272daa-f9b2-41e0-80c4-07a068a8c349
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-10-05T18:48:50Z"
+      message: All is well
+      reason: AsExpected
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-12-03T15:24:54Z"
+      message: 'VolumeDataSourceValidatorDeploymentControllerProgressing: Deployment
+        is not progressing'
+      reason: AsExpected
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-10-05T18:48:50Z"
+      message: 'DefaultStorageClassControllerAvailable: No default StorageClass for
+        this platform'
+      reason: AsExpected
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-10-05T18:48:50Z"
+      message: All is well
+      reason: AsExpected
+      status: "True"
+      type: Upgradeable
+    - lastTransitionTime: "2026-10-05T18:48:50Z"
+      reason: NoData
+      status: Unknown
+      type: EvaluationConditionsDetected
+    extension: null
+    relatedObjects:
+    - group: ""
+      name: openshift-cluster-storage-operator
+      resource: namespaces
+    - group: ""
+      name: openshift-cluster-csi-drivers
+      resource: namespaces
+    - group: operator.openshift.io
+      name: cluster
+      resource: storages
+    - group: rbac.authorization.k8s.io
+      name: cluster-storage-operator-role
+      resource: clusterrolebindings
+    versions:
+    - name: operator
+      version: 4.22.22
+kind: List
+metadata:
+  resourceVersion: ""
+
+Exit status: 0

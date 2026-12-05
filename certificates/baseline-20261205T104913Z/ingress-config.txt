@@ -1,0 +1,44 @@
+UTC: 2026-12-05T10:49:14Z
+Command: oc --request-timeout=20s get ingress.config.openshift.io cluster -o yaml
+
+apiVersion: config.openshift.io/v1
+kind: Ingress
+metadata:
+  creationTimestamp: "2026-10-05T18:35:58Z"
+  generation: 1
+  name: cluster
+  resourceVersion: "3156667"
+  uid: e726001d-f4d8-4583-878c-b0da85118d58
+spec:
+  domain: apps.demo.redhat.consulting
+  loadBalancer:
+    platform:
+      type: ""
+status:
+  componentRoutes:
+  - conditions:
+    - lastTransitionTime: "2026-12-05T09:57:33Z"
+      message: All is well
+      reason: AsExpected
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-10-05T18:56:40Z"
+      message: All is well
+      reason: AsExpected
+      status: "False"
+      type: Degraded
+    consumingUsers:
+    - system:serviceaccount:oauth-openshift:authentication-operator
+    currentHostnames:
+    - oauth-openshift.apps.demo.redhat.consulting
+    defaultHostname: oauth-openshift.apps.demo.redhat.consulting
+    name: oauth-openshift
+    namespace: openshift-authentication
+    relatedObjects:
+    - group: route.openshift.io
+      name: oauth-openshift
+      namespace: openshift-authentication
+      resource: routes
+  defaultPlacement: Workers
+
+Exit status: 0

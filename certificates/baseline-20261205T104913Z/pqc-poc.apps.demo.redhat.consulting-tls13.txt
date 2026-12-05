@@ -1,0 +1,17 @@
+UTC: 2026-12-05T10:49:16Z
+Command: openssl s_client -connect pqc-poc.apps.demo.redhat.consulting:443 -servername pqc-poc.apps.demo.redhat.consulting -tls1_3 -brief
+
+Connecting to 203.0.113.3
+depth=1 CN=ingress-operator@1791226090
+verify error:num=19:self-signed certificate in certificate chain
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_128_GCM_SHA256
+Peer certificate: CN=*.apps.demo.redhat.consulting
+Hash used: SHA256
+Signature type: rsa_pss_rsae_sha256
+Verification error: self-signed certificate in certificate chain
+Peer Temp Key: X25519, 253 bits
+DONE
+
+Exit status: 0

@@ -1,0 +1,111 @@
+UTC: 2026-12-05T10:49:13Z
+Command: oc --request-timeout=20s get clusterversion version -o yaml
+
+apiVersion: config.openshift.io/v1
+kind: ClusterVersion
+metadata:
+  creationTimestamp: "2026-10-05T18:36:03Z"
+  generation: 6
+  name: version
+  resourceVersion: "3161174"
+  uid: 56823cb5-4cd9-4f0d-97af-347c8c4f81cc
+spec:
+  channel: stable-4.22
+  clusterID: 8ae53d4f-7c48-4693-9dcf-9d5b0d585aab
+  desiredUpdate:
+    image: quay.io/openshift-release-dev/ocp-release@sha256:03bc1715c33a8a6de571bb9845ac07f93eebcc03a5ff6182494fcbb6dfeb49a5
+    version: 4.22.22
+status:
+  availableUpdates: null
+  capabilities:
+    enabledCapabilities:
+    - Build
+    - CSISnapshot
+    - CloudControllerManager
+    - CloudCredential
+    - Console
+    - DeploymentConfig
+    - ImageRegistry
+    - Ingress
+    - Insights
+    - MachineAPI
+    - NodeTuning
+    - OperatorLifecycleManager
+    - OperatorLifecycleManagerV1
+    - Storage
+    - baremetal
+    - marketplace
+    - openshift-samples
+    knownCapabilities:
+    - Build
+    - CSISnapshot
+    - CloudControllerManager
+    - CloudCredential
+    - Console
+    - DeploymentConfig
+    - ImageRegistry
+    - Ingress
+    - Insights
+    - MachineAPI
+    - NodeTuning
+    - OperatorLifecycleManager
+    - OperatorLifecycleManagerV1
+    - Storage
+    - baremetal
+    - marketplace
+    - openshift-samples
+  conditions:
+  - lastTransitionTime: "2026-10-14T11:35:19Z"
+    status: "True"
+    type: RetrievedUpdates
+  - lastTransitionTime: "2026-10-05T18:36:36Z"
+    message: Capabilities match configured spec
+    reason: AsExpected
+    status: "False"
+    type: ImplicitlyEnabledCapabilities
+  - lastTransitionTime: "2026-10-05T18:36:36Z"
+    message: Payload loaded version="4.22.22" image="quay.io/openshift-release-dev/ocp-release@sha256:03bc1715c33a8a6de571bb9845ac07f93eebcc03a5ff6182494fcbb6dfeb49a5"
+      architecture="amd64"
+    reason: PayloadLoaded
+    status: "True"
+    type: ReleaseAccepted
+  - lastTransitionTime: "2026-10-05T19:28:27Z"
+    message: Done applying 4.22.22
+    status: "True"
+    type: Available
+  - lastTransitionTime: "2026-12-05T10:02:18Z"
+    status: "False"
+    type: Failing
+  - lastTransitionTime: "2026-12-03T17:47:27Z"
+    message: Cluster version is 4.22.22
+    status: "False"
+    type: Progressing
+  desired:
+    channels:
+    - candidate-4.22
+    - candidate-4.23
+    - candidate-5.0
+    - eus-4.22
+    - fast-4.22
+    - fast-5.0
+    - stable-4.22
+    image: quay.io/openshift-release-dev/ocp-release@sha256:03bc1715c33a8a6de571bb9845ac07f93eebcc03a5ff6182494fcbb6dfeb49a5
+    url: https://access.redhat.com/errata/RHSA-2026:95347
+    version: 4.22.22
+  history:
+  - completionTime: "2026-12-03T17:47:27Z"
+    image: quay.io/openshift-release-dev/ocp-release@sha256:03bc1715c33a8a6de571bb9845ac07f93eebcc03a5ff6182494fcbb6dfeb49a5
+    startedTime: "2026-12-03T14:50:18Z"
+    state: Completed
+    verified: true
+    version: 4.22.22
+  - completionTime: "2026-10-05T19:28:27Z"
+    image: quay.io/openshift-release-dev/ocp-release@sha256:52e54316796bcb6f31212edf0c0c4f89d0383232371d5d0a5cfed1513198b94b
+    startedTime: "2026-10-05T18:36:36Z"
+    state: Completed
+    verified: false
+    version: 4.21.22
+  observedGeneration: 6
+  versionHash: oMxyDojgxqA=
+
+Exit status: 0

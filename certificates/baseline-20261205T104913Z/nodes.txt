@@ -1,0 +1,15 @@
+UTC: 2026-12-05T10:49:14Z
+Command: oc --request-timeout=20s get nodes -o wide
+
+NAME                              STATUS   ROLES                  AGE   VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                                                KERNEL-VERSION                 CONTAINER-RUNTIME
+compute1.example.internal   Ready    worker                 60d   v1.35.9   203.0.113.14   <none>        Red Hat Enterprise Linux CoreOS 9.8.20261103-0 (Plow)   5.14.0-687.65.1.el9_8.x86_64   cri-o://1.35.10-4.rhaos4.22.git9943eab.el9
+compute2.example.internal   Ready    worker                 60d   v1.35.9   203.0.113.15   <none>        Red Hat Enterprise Linux CoreOS 9.8.20261103-0 (Plow)   5.14.0-687.65.1.el9_8.x86_64   cri-o://1.35.10-4.rhaos4.22.git9943eab.el9
+compute3.example.internal   Ready    worker                 60d   v1.35.9   203.0.113.16   <none>        Red Hat Enterprise Linux CoreOS 9.8.20261103-0 (Plow)   5.14.0-687.65.1.el9_8.x86_64   cri-o://1.35.10-4.rhaos4.22.git9943eab.el9
+control1.example.internal   Ready    control-plane,master   60d   v1.35.9   203.0.113.11   <none>        Red Hat Enterprise Linux CoreOS 9.8.20261103-0 (Plow)   5.14.0-687.65.1.el9_8.x86_64   cri-o://1.35.10-4.rhaos4.22.git9943eab.el9
+control2.example.internal   Ready    control-plane,master   60d   v1.35.9   203.0.113.12   <none>        Red Hat Enterprise Linux CoreOS 9.8.20261103-0 (Plow)   5.14.0-687.65.1.el9_8.x86_64   cri-o://1.35.10-4.rhaos4.22.git9943eab.el9
+control3.example.internal   Ready    control-plane,master   60d   v1.35.9   203.0.113.13   <none>        Red Hat Enterprise Linux CoreOS 9.8.20261103-0 (Plow)   5.14.0-687.65.1.el9_8.x86_64   cri-o://1.35.10-4.rhaos4.22.git9943eab.el9
+infra1.example.internal     Ready    worker                 60d   v1.35.9   203.0.113.17   <none>        Red Hat Enterprise Linux CoreOS 9.8.20261103-0 (Plow)   5.14.0-687.65.1.el9_8.x86_64   cri-o://1.35.10-4.rhaos4.22.git9943eab.el9
+infra2.example.internal     Ready    worker                 60d   v1.35.9   203.0.113.18   <none>        Red Hat Enterprise Linux CoreOS 9.8.20261103-0 (Plow)   5.14.0-687.65.1.el9_8.x86_64   cri-o://1.35.10-4.rhaos4.22.git9943eab.el9
+infra3.example.internal     Ready    worker                 60d   v1.35.9   203.0.113.19   <none>        Red Hat Enterprise Linux CoreOS 9.8.20261103-0 (Plow)   5.14.0-687.65.1.el9_8.x86_64   cri-o://1.35.10-4.rhaos4.22.git9943eab.el9
+
+Exit status: 0

@@ -1,0 +1,26 @@
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  annotations:
+    openshift.io/generated-by: OpenShiftNewBuild
+  creationTimestamp: "2026-12-05T12:33:32Z"
+  generation: 1
+  labels:
+    build: pqc-tls
+  name: pqc-tls
+  namespace: pqc-poc
+  resourceVersion: "3265749"
+  uid: 29e8862f-6e9c-42e2-a1f1-5852a3189f03
+spec:
+  lookupPolicy:
+    local: false
+status:
+  dockerImageRepository: image-registry.openshift-image-registry.svc:5000/pqc-poc/pqc-tls
+  publicDockerImageRepository: default-route-openshift-image-registry.apps.demo.redhat.consulting/pqc-poc/pqc-tls
+  tags:
+  - items:
+    - created: "2026-12-05T12:35:34Z"
+      dockerImageReference: image-registry.openshift-image-registry.svc:5000/pqc-poc/pqc-tls@sha256:af8f0cbf08b71a7723a66559b543967dc167b116788eb04cfc73e1e64ca7ed33
+      generation: 1
+      image: sha256:af8f0cbf08b71a7723a66559b543967dc167b116788eb04cfc73e1e64ca7ed33
+    tag: latest

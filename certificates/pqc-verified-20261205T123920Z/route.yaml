@@ -1,0 +1,33 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"route.openshift.io/v1","kind":"Route","metadata":{"annotations":{},"name":"pqc-poc","namespace":"pqc-poc"},"spec":{"host":"pqc-poc.apps.demo.redhat.consulting","port":{"targetPort":"https"},"tls":{"termination":"passthrough"},"to":{"kind":"Service","name":"pqc-poc"}}}
+  creationTimestamp: "2026-12-05T12:33:27Z"
+  generation: 1
+  name: pqc-poc
+  namespace: pqc-poc
+  resourceVersion: "3264482"
+  uid: 09614c21-7fe5-4736-8ecf-493d567820f8
+spec:
+  host: pqc-poc.apps.demo.redhat.consulting
+  port:
+    targetPort: https
+  tls:
+    termination: passthrough
+  to:
+    kind: Service
+    name: pqc-poc
+    weight: 100
+  wildcardPolicy: None
+status:
+  ingress:
+  - conditions:
+    - lastTransitionTime: "2026-12-05T12:33:27Z"
+      status: "True"
+      type: Admitted
+    host: pqc-poc.apps.demo.redhat.consulting
+    routerCanonicalHostname: router-default.apps.demo.redhat.consulting
+    routerName: default
+    wildcardPolicy: None

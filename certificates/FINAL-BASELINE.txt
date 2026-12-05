@@ -1,0 +1,145 @@
+Final baseline: completed state
+Baseline: final-20261205
+Recorded: 2026-12-05T12:39:21Z
+
+This is the final baseline for the work described in README.md. It records the
+state after the Let's Encrypt certificates and the ML-DSA test route were
+deployed and verified. The initial baseline is in BASELINE-FINDINGS.txt. The
+comparison is in FINAL-SUMMARY.md.
+
+The final baseline is assembled from the two final evidence captures:
+
+  verified-20261205T123145Z       platform and public endpoints, 12:31:46Z
+  pqc-verified-20261205T123920Z   ML-DSA route, 12:39:21Z
+
+Both folders contain the raw commands, transcripts, object descriptions, and
+SHA256SUMS manifests. The manifest hashes are listed at the end of this file.
+
+Cluster
+-------
+- OpenShift 4.22.22 on the stable-4.22 channel.
+- Kubernetes v1.35.9.
+- Nine nodes Ready: three control-plane nodes and six worker-role nodes
+  (compute1, compute2, compute3, infra1, infra2, infra3).
+- All 34 cluster operators Available=True, Progressing=False, Degraded=False.
+- No custom tlsSecurityProfile on the API server or the default
+  IngressController. Key-exchange support comes from the platform defaults.
+
+Public API certificate
+----------------------
+- Hostname: api.demo.redhat.consulting
+- Issuer: Let's Encrypt YR2
+- Key: RSA 2048-bit
+- Serial: 06F16471AEFD2B47B81E5B4430200F7EB07F
+- Valid from: 2026-12-05T10:48:27Z
+- Valid until: 2027-03-05T10:48:26Z
+- cert-manager renewalTime: 2027-02-03T10:48:26Z
+- SHA-256 fingerprint:
+  E4:63:EB:84:D4:46:95:E2:58:D5:DC:4C:3A:D4:41:EE:E1:85:DE:58:ED:D4:09:AB:91:0A:AA:EF:AE:10:10:F3
+- Certificate: openshift-config/api-letsencrypt
+- Secret: openshift-config/api-letsencrypt
+- Activation: spec.servingCerts.namedCertificates entry on the APIServer cluster
+  object for api.demo.redhat.consulting.
+
+Public ingress certificate
+--------------------------
+- Hostname: *.apps.demo.redhat.consulting
+- Issuer: Let's Encrypt YR1
+- Key: RSA 2048-bit
+- Serial: 0626943A5C05B9AC317982ABFB43B7232D78
+- Valid from: 2026-12-05T10:48:28Z
+- Valid until: 2027-03-05T10:48:27Z
+- cert-manager renewalTime: 2027-02-03T10:48:27Z
+- SHA-256 fingerprint:
+  42:85:54:31:77:D8:E0:C7:D5:1B:87:F1:AD:92:32:E7:11:A6:0F:B0:15:4B:5F:36:24:21:E6:2E:E7:BD:13:B4
+- Certificate: openshift-ingress/ingress-letsencrypt
+- Secret: openshift-ingress/ingress-letsencrypt
+- Activation: spec.defaultCertificate on the default IngressController.
+
+Platform activation
+-------------------
+- kube-apiserver rollout completed. All three control-plane API servers report
+  revision 19: Available=True, Progressing=False, Degraded=False.
+- The API, console, OAuth, and all three API backends negotiate TLS 1.3 with
+  X25519MLKEM768 and RSA-PSS authentication.
+- The system trust store accepts the public chains and hostname checks pass.
+
+Private ML-DSA route
+--------------------
+- Hostname: pqc-poc.apps.demo.redhat.consulting
+- CA: CN=Demo PQC Root CA, ML-DSA-65 key and signature.
+  Serial: 0C1FAD29BD64BB480F862A054C0637AD5E2D9B60
+  Valid from: 2026-12-05T12:33:08Z
+  Valid until: 2027-12-05T12:33:08Z
+  SHA-256 fingerprint:
+  B3:60:C5:07:B3:71:3C:8C:AC:22:25:7D:A0:D7:5B:79:7B:8C:9C:26:5B:65:F9:98:1C:4E:44:20:79:26:5D:EE
+- Leaf: CN=pqc-poc.apps.demo.redhat.consulting, ML-DSA-65 key and signature.
+  Serial: 51600AC3C9F3E71BED8C06DC37867B7D
+  Valid from: 2026-12-05T12:33:09Z
+  Valid until: 2027-03-05T12:33:09Z
+  SHA-256 fingerprint:
+  26:A9:D4:1A:14:23:14:0E:B8:F9:06:00:1F:E6:A0:8E:21:2C:69:9E:15:F7:5E:A8:44:72:87:93:9B:E1:3D:B7
+- Secret: pqc-poc/pqc-poc-tls
+- Deployment: pqc-poc/pqc-poc, 1/1 Ready
+- Service: pqc-poc, port 443
+- Route: pqc-poc.apps.demo.redhat.consulting, TLS passthrough
+- Image: image-registry.openshift-image-registry.svc:5000/pqc-poc/pqc-tls:latest
+  Digest: sha256:af8f0cbf08b71a7723a66559b543967dc167b116788eb04cfc73e1e64ca7ed33
+- Server: openssl s_server in a Debian 13 slim container with OpenSSL 3.5.10.
+  The server requires X25519MLKEM768 and does not fall back to classical key
+  exchange.
+
+Verification results
+--------------------
+- api.demo.redhat.consulting:6443
+  TLSv1.3, X25519MLKEM768, TLS_AES_128_GCM_SHA256, RSA-PSS, Verify return code 0.
+- console-openshift-console.apps.demo.redhat.consulting:443
+  TLSv1.3, X25519MLKEM768, TLS_AES_128_GCM_SHA256, RSA-PSS, Verify return code 0.
+- oauth-openshift.apps.demo.redhat.consulting:443
+  TLSv1.3, X25519MLKEM768, TLS_AES_128_GCM_SHA256, RSA-PSS, Verify return code 0.
+- API backends 203.0.113.11, 203.0.113.12, and 203.0.113.13
+  TLSv1.3, X25519MLKEM768, RSA-PSS, Verify return code 0.
+- pqc-poc.apps.demo.redhat.consulting:443
+  Peer signature type mldsa65, X25519MLKEM768, TLS_AES_256_GCM_SHA384,
+  Verify return code 0.
+- Same ML-DSA route with a client that does not offer ML-DSA
+  Handshake failure with TLS alert 40. This is the expected negative control.
+
+Renewal and operations
+----------------------
+- cert-manager renews the Let's Encrypt Certificates and rewrites the same
+  Secrets. OpenShift reloads them through its normal certificate handling.
+- Monitor Certificate Ready status, status.renewalTime, expiry, and the live
+  endpoints after renewal. Keep the Cloudflare API token valid.
+- The private PoC certificate has manual renewal. Rerun issue-certificate.sh,
+  update pqc-poc-tls, and restart the Deployment before the 90-day leaf
+  expires.
+- The PoC CA key and passphrase remain on the administration host under
+  certificates/pqc/private. They are not in this repository and are not uploaded
+  to the cluster.
+- A forced production renewal was not run. Renewal scheduling was checked only.
+
+Limits
+------
+- This baseline describes the TLS terminators reached from the test host. It
+  does not prove protection for every internal connection or an unseen load
+  balancer backend.
+- The public certificates are RSA. They provide public trust and hybrid ML-KEM
+  key exchange, not ML-DSA authentication.
+- The ML-DSA route uses a private CA and diagnostic clients. Browsers do not yet
+  support ML-DSA certificates.
+- The work did not re-architect etcd encryption or internal service traffic.
+  It is not a claim that the whole platform is post-quantum secure.
+
+Evidence integrity
+------------------
+SHA-256 of each SHA256SUMS manifest:
+
+  baseline-20261205T104913Z
+  D1E707902FAC14DE1FF6DC2342F65DD47F60CFEFB50E7A29E7AED64282C9D818
+
+  verified-20261205T123145Z
+  3548DBDEECDE986122FAC4674ED52928CEBE6397B7808B644CAB2A5C5E9BB296
+
+  pqc-verified-20261205T123920Z
+  FD68D0778E3DD63818C2CAAAD6D6265EFD769ED16EF386A568AE2A91BD7C4A7E

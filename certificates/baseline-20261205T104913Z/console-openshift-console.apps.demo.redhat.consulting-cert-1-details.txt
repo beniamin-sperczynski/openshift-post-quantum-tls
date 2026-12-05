@@ -1,0 +1,73 @@
+UTC: 2026-12-05T10:49:16Z
+Command: openssl x509 -in /home/admin/baseline-20261205T104913Z/console-openshift-console.apps.demo.redhat.consulting-cert-1.pem -noout -subject -issuer -dates -fingerprint -sha256 -text
+
+subject=CN=*.apps.demo.redhat.consulting
+issuer=CN=ingress-operator@1791226090
+notBefore=Oct  5 18:48:10 2026 GMT
+notAfter=Oct  4 18:48:11 2028 GMT
+sha256 Fingerprint=43:07:97:17:ED:FF:18:1E:1F:A0:FB:2D:D5:52:DE:4A:44:FC:3B:1F:92:10:C8:ED:FD:DB:A3:2E:0B:B3:19:20
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number: 1536727599410975657 (0x15538d9c176e13a9)
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: CN=ingress-operator@1791226090
+        Validity
+            Not Before: Oct  5 18:48:10 2026 GMT
+            Not After : Oct  4 18:48:11 2028 GMT
+        Subject: CN=*.apps.demo.redhat.consulting
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:9f:be:a0:f3:84:d7:e0:43:08:12:7f:d9:9b:7e:
+                    47:5d:b4:6a:d6:59:a9:80:79:f8:df:2e:8e:43:d8:
+                    97:07:21:50:be:10:26:2b:b0:fb:7d:24:4d:fb:11:
+                    3a:f1:33:9b:67:93:cd:07:a4:c1:83:8b:1a:78:ce:
+                    ff:6b:6a:42:10:62:f0:02:a6:e4:3b:28:69:3c:a1:
+                    d4:1d:29:1b:2f:e5:10:b4:df:80:8b:26:4f:e2:59:
+                    82:86:fb:af:b0:89:d5:49:a4:22:25:6e:88:fe:b0:
+                    69:19:53:63:a6:a6:64:04:d6:b2:c0:66:b4:08:e9:
+                    5a:a6:aa:b2:bb:c5:e0:ad:d6:5c:fc:6e:b7:9c:01:
+                    15:14:aa:95:32:cd:8b:48:e5:b2:64:02:fd:68:f4:
+                    28:0d:b5:1f:81:83:56:1f:b5:af:d3:aa:fc:4e:0d:
+                    26:f4:82:01:d3:82:cf:dc:a1:38:86:aa:bd:bb:12:
+                    43:ac:48:73:9b:1a:69:17:49:da:ff:df:9e:d1:b6:
+                    8d:bc:a8:8c:82:a9:bc:bc:c7:86:e6:e5:23:cb:13:
+                    8d:99:72:36:02:54:84:7c:a5:3f:da:4b:f8:1b:67:
+                    f9:4f:1e:1d:d8:3d:89:b4:6f:61:c9:26:94:e7:df:
+                    d1:49:c5:3b:d8:da:6f:1e:7e:35:d4:80:6f:f7:98:
+                    66:93
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Key Usage: critical
+                Digital Signature, Key Encipherment
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication
+            X509v3 Basic Constraints: critical
+                CA:FALSE
+            X509v3 Subject Key Identifier: 
+                ED:C2:BA:17:1A:57:F3:8D:BA:F9:CC:19:E1:52:62:72:8F:01:B1:B5
+            X509v3 Authority Key Identifier: 
+                EB:6F:05:FC:C4:52:0E:DC:6F:7A:CC:02:B8:98:7E:B1:EC:35:EC:EE
+            X509v3 Subject Alternative Name: 
+                DNS:*.apps.demo.redhat.consulting
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        3c:f8:cd:49:8a:7c:03:c8:a0:bb:8a:35:55:4e:41:87:58:33:
+        29:c6:55:86:3a:cb:02:29:3a:18:f0:6e:ee:7d:f7:9b:f8:61:
+        50:d0:a5:af:98:6f:8f:18:d4:c8:e7:16:33:76:0a:d6:a9:0c:
+        65:1c:26:ae:fb:a2:f3:c6:1f:46:f2:ab:b7:c2:73:f3:21:ad:
+        50:37:43:2a:12:90:51:2b:f1:21:1a:ff:0b:0b:98:ae:ab:13:
+        d9:b9:8b:77:4d:de:88:4d:94:2f:43:dc:99:91:6c:2d:ca:4e:
+        cd:ea:41:d6:43:3e:36:ac:0c:3b:97:c9:5f:ef:7f:ff:15:47:
+        4a:63:1c:43:2c:46:aa:17:37:3f:2d:fc:dd:56:a3:3e:42:00:
+        4b:f7:24:a3:d1:1c:73:9a:f6:50:b1:db:89:d7:d4:1b:05:b0:
+        3c:7c:0d:4c:58:26:a9:14:d9:c0:96:48:ae:8a:74:35:ff:03:
+        0d:20:3f:1d:56:cd:f6:dd:54:d8:01:42:31:ab:4d:12:ba:d4:
+        2f:0e:66:fe:3c:47:c3:b6:75:b1:27:a3:ae:c7:6f:c7:fc:54:
+        39:3c:10:c6:5d:0c:bb:8f:69:38:53:32:10:d2:a0:a6:70:62:
+        d0:0d:d9:3b:b8:5a:df:17:21:0c:55:c2:fb:27:a7:62:57:ef:
+        93:8b:53:7f
+
+Exit status: 0

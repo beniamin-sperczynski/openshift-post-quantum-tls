@@ -1,0 +1,86 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: pqc-poc
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pqc-poc
+  namespace: pqc-poc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pqc-poc
+  template:
+    metadata:
+      labels:
+        app: pqc-poc
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: tls-demo
+          image: image-registry.openshift-image-registry.svc:5000/pqc-poc/pqc-tls:latest
+          imagePullPolicy: Always
+          ports:
+            - name: https
+              containerPort: 8443
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          readinessProbe:
+            tcpSocket:
+              port: https
+            initialDelaySeconds: 2
+            periodSeconds: 10
+          volumeMounts:
+            - name: tls
+              mountPath: /tls
+              readOnly: true
+      volumes:
+        - name: tls
+          secret:
+            secretName: pqc-poc-tls
+            defaultMode: 0440
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pqc-poc
+  namespace: pqc-poc
+spec:
+  selector:
+    app: pqc-poc
+  ports:
+    - name: https
+      port: 443
+      targetPort: https
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: pqc-poc
+  namespace: pqc-poc
+spec:
+  host: pqc-poc.apps.demo.redhat.consulting
+  to:
+    kind: Service
+    name: pqc-poc
+  port:
+    targetPort: https
+  tls:
+    termination: passthrough

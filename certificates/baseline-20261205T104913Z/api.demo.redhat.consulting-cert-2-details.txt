@@ -1,0 +1,67 @@
+UTC: 2026-12-05T10:49:16Z
+Command: openssl x509 -in /home/admin/baseline-20261205T104913Z/api.demo.redhat.consulting-cert-2.pem -noout -subject -issuer -dates -fingerprint -sha256 -text
+
+subject=OU=openshift, CN=kube-apiserver-lb-signer
+issuer=OU=openshift, CN=kube-apiserver-lb-signer
+notBefore=Oct  5 18:18:06 2026 GMT
+notAfter=Oct  2 18:18:06 2036 GMT
+sha256 Fingerprint=96:92:75:5D:2B:3C:94:EB:EE:0C:30:C9:B3:EA:8B:6A:3E:8A:27:F8:E2:C5:69:B0:1E:E8:CE:2B:DD:3E:3E:2E
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number: 2343113745154478219 (0x208469897044908b)
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: OU=openshift, CN=kube-apiserver-lb-signer
+        Validity
+            Not Before: Oct  5 18:18:06 2026 GMT
+            Not After : Oct  2 18:18:06 2036 GMT
+        Subject: OU=openshift, CN=kube-apiserver-lb-signer
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:ed:e7:f4:7c:e8:f7:82:58:3f:0b:17:03:ff:7b:
+                    fb:e4:5c:8b:73:a9:35:e4:84:50:27:69:d9:44:a1:
+                    43:0b:4c:a6:c3:84:3d:42:98:b1:cc:1e:0b:bd:b9:
+                    d3:43:a6:19:64:72:ac:2b:45:e3:0c:26:68:e6:cc:
+                    6b:0c:33:e8:ae:16:b3:12:09:45:9e:fb:d2:37:b2:
+                    02:56:5f:7d:82:2f:df:e3:fc:3d:cf:ba:df:9d:43:
+                    ae:9e:c5:f5:b5:e2:4a:30:2a:f1:e2:ce:5b:90:60:
+                    7d:a0:be:5e:95:72:c5:66:0c:8e:40:a6:ac:97:6f:
+                    a7:95:f8:0a:77:f3:52:18:69:af:2a:7a:35:c0:e1:
+                    aa:91:38:0a:0a:36:3d:93:40:3c:04:01:40:56:73:
+                    ba:f9:ef:aa:e8:95:52:17:df:43:4f:8f:f4:3b:98:
+                    98:91:0b:ab:22:e1:28:f3:fd:8d:cd:46:cf:e6:19:
+                    44:ef:cc:fe:41:0d:64:ea:77:22:26:14:52:9c:0c:
+                    53:d8:fa:fb:8c:3f:29:02:48:17:5b:69:95:2a:40:
+                    55:4d:be:4f:08:e2:ae:4d:b2:9b:fc:d8:19:38:dd:
+                    41:4c:f2:80:32:f0:98:94:5a:18:09:a7:5a:6a:d6:
+                    d7:e4:49:e0:82:77:94:78:ff:63:1d:2e:6a:b7:8f:
+                    12:57
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Key Usage: critical
+                Digital Signature, Key Encipherment, Certificate Sign
+            X509v3 Basic Constraints: critical
+                CA:TRUE
+            X509v3 Subject Key Identifier: 
+                D9:5C:D3:7D:26:AA:01:D5:23:11:A5:46:57:00:F0:76:1F:27:57:AB
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        0f:c0:7c:8f:a9:bf:5d:75:09:33:64:11:fc:54:90:fa:80:9d:
+        33:86:63:f9:c2:6d:d4:ad:2a:3e:66:d7:75:29:6c:05:e6:ed:
+        5b:10:82:2c:7e:77:aa:70:ab:b4:cf:17:6c:43:d5:4e:4e:5b:
+        60:f7:53:d0:91:da:a3:2a:b7:68:61:d3:cd:90:ba:8a:12:3a:
+        09:d8:f9:3a:b6:f2:9a:fc:7e:13:92:34:92:08:88:ca:bf:03:
+        9b:9e:3c:d2:90:fa:a4:17:7c:fd:b8:05:21:45:15:c4:be:7e:
+        7a:4a:94:47:01:6f:4d:96:d7:c7:ef:37:ec:42:e1:00:2a:98:
+        77:15:99:54:d8:1a:b5:db:9d:2d:ab:b5:fd:6d:7b:a4:15:44:
+        8c:a0:0e:a5:0c:9d:23:a1:e6:ef:e6:23:d4:ee:4b:8d:f5:3a:
+        e3:3f:1d:bb:12:66:40:a1:24:d4:4e:94:2e:fd:09:6f:d1:22:
+        9b:a6:d9:17:4d:fa:40:7a:2d:ca:90:10:31:1e:4a:05:40:f9:
+        a3:57:fc:fe:2c:af:b9:fd:25:fd:22:d7:b5:13:e8:3c:e3:c0:
+        a4:0b:b3:fd:31:91:2b:6f:51:a0:f8:19:f2:9d:24:6a:b8:6b:
+        f8:b5:12:a7:7b:86:b2:06:b0:56:95:67:c7:bf:92:2f:c7:b8:
+        e7:2d:19:ab
+
+Exit status: 0

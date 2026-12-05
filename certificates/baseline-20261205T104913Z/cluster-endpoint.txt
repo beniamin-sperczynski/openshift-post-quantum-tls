@@ -1,0 +1,6 @@
+UTC: 2026-12-05T10:49:13Z
+Command: oc whoami --show-server
+
+https://api.demo.redhat.consulting:6443
+
+Exit status: 0

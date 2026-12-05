@@ -1,0 +1,107 @@
+OpenShift TLS baseline
+UTC: 2026-12-05T10:49:13Z
+
+Starting claim: self-signed/private certificates, not PQC ready.
+The captures below show what the endpoints actually do.
+
+client-version: exit=0
+cluster-endpoint: exit=0
+cluster-version: exit=0
+operators: exit=0
+nodes: exit=0
+apiserver: exit=0
+ingresscontroller: exit=0
+ingress-config: exit=0
+feature-gates: exit=0
+cert-manager: exit=0
+certificates: exit=1
+pqc-route: exit=1
+openssl-version: exit=0
+client-groups: exit=0
+client-signatures: exit=0
+api.demo.redhat.consulting-dns: exit=0
+api.demo.redhat.consulting-presented: exit=0
+api.demo.redhat.consulting-cert-1-details: exit=0
+api.demo.redhat.consulting-cert-2-details: exit=0
+api.demo.redhat.consulting-trust: exit=1
+api.demo.redhat.consulting-tls13: exit=0
+api.demo.redhat.consulting-hybrid: exit=0
+
+api.demo.redhat.consulting: negotiated TLS evidence (see full transcripts):
+verify error:num=19:self-signed certificate in certificate chain
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_128_GCM_SHA256
+Requested Signature Algorithms: RSA-PSS+SHA256:ECDSA+SHA256:ed25519:RSA-PSS+SHA384:RSA-PSS+SHA512:ECDSA+SHA384:ECDSA+SHA512
+Signature type: rsa_pss_rsae_sha256
+Verification error: self-signed certificate in certificate chain
+verify error:num=19:self-signed certificate in certificate chain
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_128_GCM_SHA256
+Requested Signature Algorithms: RSA-PSS+SHA256:ECDSA+SHA256:ed25519:RSA-PSS+SHA384:RSA-PSS+SHA512:ECDSA+SHA384:ECDSA+SHA512
+Signature type: rsa_pss_rsae_sha256
+Verification error: self-signed certificate in certificate chain
+Negotiated TLS1.3 group: X25519MLKEM768
+console-openshift-console.apps.demo.redhat.consulting-dns: exit=0
+console-openshift-console.apps.demo.redhat.consulting-presented: exit=0
+console-openshift-console.apps.demo.redhat.consulting-cert-1-details: exit=0
+console-openshift-console.apps.demo.redhat.consulting-cert-2-details: exit=0
+console-openshift-console.apps.demo.redhat.consulting-trust: exit=1
+console-openshift-console.apps.demo.redhat.consulting-tls13: exit=0
+console-openshift-console.apps.demo.redhat.consulting-hybrid: exit=0
+
+console-openshift-console.apps.demo.redhat.consulting: negotiated TLS evidence (see full transcripts):
+verify error:num=19:self-signed certificate in certificate chain
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_128_GCM_SHA256
+Signature type: rsa_pss_rsae_sha256
+Verification error: self-signed certificate in certificate chain
+verify error:num=19:self-signed certificate in certificate chain
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_128_GCM_SHA256
+Signature type: rsa_pss_rsae_sha256
+Verification error: self-signed certificate in certificate chain
+Negotiated TLS1.3 group: X25519MLKEM768
+pqc-poc.apps.demo.redhat.consulting-dns: exit=0
+pqc-poc.apps.demo.redhat.consulting-presented: exit=0
+pqc-poc.apps.demo.redhat.consulting-cert-1-details: exit=0
+pqc-poc.apps.demo.redhat.consulting-cert-2-details: exit=0
+pqc-poc.apps.demo.redhat.consulting-trust: exit=1
+pqc-poc.apps.demo.redhat.consulting-tls13: exit=0
+pqc-poc.apps.demo.redhat.consulting-hybrid: exit=0
+
+pqc-poc.apps.demo.redhat.consulting: negotiated TLS evidence (see full transcripts):
+verify error:num=19:self-signed certificate in certificate chain
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_128_GCM_SHA256
+Signature type: rsa_pss_rsae_sha256
+Verification error: self-signed certificate in certificate chain
+verify error:num=19:self-signed certificate in certificate chain
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_128_GCM_SHA256
+Signature type: rsa_pss_rsae_sha256
+Verification error: self-signed certificate in certificate chain
+Negotiated TLS1.3 group: X25519MLKEM768
+
+Interpretation:
+- A certificate type does not limit the key-exchange group. An RSA certificate
+  can still use ML-KEM.
+- A subject that equals its issuer is not proof of a self-signature. Check the
+  chain.
+- A privately issued leaf is not necessarily self-signed.
+- A trust error applies to this client trust store, not every client.
+- A failed check can come from DNS, routing, authentication, timeout, or missing
+  client support. Read the transcript and exit code.
+- These probes show the TLS terminator reached from this host. A load balancer
+  can be different.
+- The console hostname uses the default ingress certificate. A Route certificate
+  can override it. Check the IngressController configuration.
+- The pqc-poc namespace is absent before deployment. That is expected.
+- No Secrets, tokens, private keys, or kubeconfig data are collected.
+
+Completed UTC: 2026-12-05T10:49:16Z

@@ -1,0 +1,7 @@
+UTC: 2026-12-05T10:49:13Z
+Command: oc version --client
+
+Client Version: 4.22.3
+Kustomize Version: v5.7.1
+
+Exit status: 0

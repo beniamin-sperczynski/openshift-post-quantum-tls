@@ -1,0 +1,13 @@
+NAME                      READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                                                                    SELECTOR
+deployment.apps/pqc-poc   1/1     1            1           5m53s   tls-demo     image-registry.openshift-image-registry.svc:5000/pqc-poc/pqc-tls:latest   app=pqc-poc
+
+NAME              TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)   AGE     SELECTOR
+service/pqc-poc   ClusterIP   198.51.100.251   <none>        443/TCP   5m53s   app=pqc-poc
+
+NAME                               HOST/PORT                             PATH   SERVICES   PORT    TERMINATION   WILDCARD
+route.route.openshift.io/pqc-poc   pqc-poc.apps.demo.redhat.consulting          pqc-poc    https   passthrough   None
+
+NAME                           READY   STATUS      RESTARTS   AGE     IP            NODE                              NOMINATED NODE   READINESS GATES
+pod/pqc-poc-65cc5d8fc7-bv7sd   1/1     Running     0          5m53s   192.0.2.59   compute3.example.internal   <none>           <none>
+pod/pqc-tls-1-build            0/1     Error       0          5m47s   192.0.2.60   compute3.example.internal   <none>           <none>
+pod/pqc-tls-2-build            0/1     Completed   0          4m9s    192.0.2.63   compute3.example.internal   <none>           <none>

@@ -1,0 +1,6 @@
+UTC: 2026-12-05T10:49:15Z
+Command: oc --request-timeout=20s -n pqc-poc get route pqc-poc -o yaml
+
+Error from server (NotFound): namespaces "pqc-poc" not found
+
+Exit status: 1
