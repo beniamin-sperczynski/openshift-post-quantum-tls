@@ -99,6 +99,12 @@ The static CI is also pinned:
 - `scripts/check-git-history.sh` downloads a pinned Gitleaks release and verifies
   its SHA-256 before scanning all reachable history.
 
+`scripts/check-supply-chain.py` enforces these pins. It parses the complete
+logical Dockerfile `RUN` instruction, resolves each package version through its
+`ARG`, and fails when no package specifications are found. It also fails on a
+non-digest base or workload image, an action reference without a 40-character
+commit SHA, `ubuntu-latest`, or a CI requirement without a version and hash.
+
 Review and update these pins deliberately, for example with Dependabot or a
 manual review of the new release and commit SHA. The CI checks are static: they
 do not contact OpenShift, Let's Encrypt, Cloudflare, build the image, run a TLS

@@ -81,7 +81,9 @@ require:
 
 - `update-crypto-policies --show` was not recorded for the client used in the
   ML-DSA negative control. The capture does include the OpenSSL version and the
-  client's advertised signature algorithms.
+  client's advertised signature algorithms. Current `capture-pqc-evidence.sh`
+  records the OS release, OpenSSL build, crypto policy, providers, signature
+  algorithms, TLS groups, and command exit codes for future runs.
 - A forced production certificate renewal was not run. Renewal scheduling was
   checked, and `certificates/test-renewal.sh` is provided for a staging-only
   exercise.

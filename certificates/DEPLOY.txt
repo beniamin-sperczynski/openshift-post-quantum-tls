@@ -190,6 +190,10 @@ contains the CA passphrase. Do not pass secrets on the command line.
 Override PQC_HOST, PQC_CA_CN, PQC_CA_DAYS, PQC_LEAF_DAYS, or PQC_PRIVATE_DIR for
 another host or lifetime. The defaults match the recorded run.
 
+This CA is lab-only. It has no revocation service, OCSP/CRL, HSM/KMS-backed key
+protection, or automated trust distribution. Do not use it for production
+certificates.
+
 Keep pqc/private/ and especially ca.key private and backed up. Do not upload the
 CA private key to the cluster. Record the printed certificate directory:
 

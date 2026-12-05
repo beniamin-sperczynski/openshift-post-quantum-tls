@@ -306,10 +306,18 @@ and diagnostic clients. The server is `openssl s_server`, not a production
 application. Browsers do not yet support ML-DSA certificates, and the private
 CA is not in public trust stores.
 
+The ML-DSA path is lab-only. It has no automated trust-anchor distribution, CA
+rollover, revocation service, incident-response process, or HSM/KMS-backed key
+protection. Do not use it as a production issuance service.
+
 The deployment was not run in FIPS mode. etcd encryption and internal service
 traffic were not re-architected. The endpoint checks describe the TLS
 terminators reached from the test host, not every internal connection or an
 unseen load balancer backend.
+
+No signed SBOM, image signature, or provenance attestation is published for the
+recorded diagnostic image. [RELEASE.md](RELEASE.md) and
+[SUPPLY-CHAIN.md](SUPPLY-CHAIN.md) describe how to add them.
 
 This repository is a crypto-agility experiment, not a production PKI
 architecture. It does not show that every OpenShift communication path is
