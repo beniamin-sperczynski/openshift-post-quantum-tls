@@ -66,6 +66,8 @@ verified end to end.
   not a claim that the whole platform is post-quantum secure.
 - The deployment was not run in FIPS mode. `X25519MLKEM768` is not FIPS-approved
   and is ignored by components in FIPS mode; this is not a FIPS validation.
+  RHEL 10.1+ enables PQC in predefined policies, including the FIPS policy, but
+  that policy-layer capability does not validate this topology.
 - A forced production certificate renewal was not run. Renewal scheduling was
   checked, and a staging-only test script is provided.
 

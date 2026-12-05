@@ -283,8 +283,29 @@ staging Certificate in a nonproduction namespace:
   bash test-renewal.sh
 
 The script refuses an issuer whose name does not contain "staging". It does not
-prove API or ingress hot reload; watch those rollouts separately after a real
-renewal.
+prove API or ingress hot reload.
+
+Platform hot-reload test (nonproduction only)
+---------------------------------------------
+Use a disposable cluster, or a second IngressController that serves a staging
+certificate. Do not wire a staging certificate into the production API or
+ingress.
+
+1. Install the staging Certificate on the test APIServer or IngressController
+   and record the served fingerprint:
+     openssl s_client -connect HOST:443 -servername HOST </dev/null 2>/dev/null |
+       openssl x509 -noout -fingerprint -sha256
+2. Record the router or kube-apiserver pod creation timestamps.
+3. Trigger renewal by deleting the test Secret or shortening the Certificate
+   duration.
+4. Confirm the Secret serial changed, then probe the same endpoint and confirm
+   the served fingerprint changed.
+5. Confirm the certificate update did not by itself recreate the router pods.
+6. Restore the previous certificate and remove the staging Certificate and
+   Secret.
+
+This procedure was not executed in the recorded run. It remains the step that
+would empirically close the API and ingress hot-reload gap.
 
 The private PoC has manual renewal. Issue a new leaf, update pqc-poc-tls, and
 restart the diagnostic server:
@@ -298,10 +319,11 @@ expiry, plan a CA rollover and distribute the new trust anchor first.
 FIPS mode
 ---------
 This was not a FIPS-mode deployment. X25519MLKEM768 is not FIPS-approved and is
-ignored by components in FIPS mode. RHEL 10.2's OpenSSL PQ algorithms are in the
-default provider, not the FIPS provider; the documented hybrid options for FIPS
-mode are the P-256 and P-384 ML-KEM groups. Treat a FIPS deployment as a separate design and validation
-exercise.
+ignored by components in FIPS mode. RHEL 10.1+ enables post-quantum algorithms
+in its predefined crypto policies, including the FIPS policy, but that is a
+policy-layer capability and not a validation of this topology. Treat a FIPS
+deployment as a separate design and validation exercise, including the ML-KEM
+groups that the platform documents for FIPS mode.
 
 Validation status
 -----------------

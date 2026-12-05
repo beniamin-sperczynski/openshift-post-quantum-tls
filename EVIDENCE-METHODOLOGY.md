@@ -5,15 +5,17 @@ sanitized before publication, and what the checksums prove. It is intended to
 let a reader audit the claims in `README.md` and `FINAL-SUMMARY.md` without
 mistaking reported evidence for an independent live retest.
 
-## Assessed revision
+## Assessed revisions
 
-The public repository state reviewed in the independent assessment is
-`305b6312e790654f14f302fa4fd5146ad76ab002` (the `main` branch after the
-Apache-2.0 license commit). The assessment's branch links are mutable; this
-commit SHA is the stable reference for the recorded run.
+| Revision | Role |
+| --- | --- |
+| `305b6312e790654f14f302fa4fd5146ad76ab002` | Evidence capture and first independent assessment |
+| `835c6cf58b722526c01dd5d6965a318007f3b703` | Documentation, CI, and tooling hardening; re-assessed |
 
-Later commits add documentation, CI, and parameterized tooling. They do not
-modify the three evidence directories or their `SHA256SUMS` manifests.
+The evidence directories were captured during the `305b631` run. The later
+commit adds documentation, CI, parameterized tooling, and renewal helpers; it
+does not modify the three evidence directories or their `SHA256SUMS` manifests.
+Branch links are mutable, so the commit SHAs are the stable references.
 
 ## Capture timeline
 
@@ -106,8 +108,9 @@ cd certificates/verified-20261205T123145Z
 sha256sum -c SHA256SUMS
 ```
 
-CI runs the same check on every push and pull request. The expected manifest
-hashes are listed in `certificates/FINAL-BASELINE.txt`.
+CI runs the same check on every push and pull request. It also runs a pinned
+Gitleaks scan over all reachable Git history. The expected manifest hashes are
+listed in `certificates/FINAL-BASELINE.txt`.
 
 ## Optional signing
 
@@ -122,6 +125,7 @@ cosign verify-blob --signature verified-20261205T123145Z.sig \
   --key cosign.pub certificates/verified-20261205T123145Z/SHA256SUMS
 ```
 
-The recorded run did not publish signatures. A tag or release at the assessed
-commit `305b6312e790654f14f302fa4fd5146ad76ab002` would also give readers a stable
-reference for the evidence described here.
+The recorded run did not publish signatures. A tag or release gives readers a
+stable reference; tag the published hardening commit, not only the
+evidence-capture commit, and name both in the release notes. See
+[RELEASE.md](RELEASE.md) for the checklist and signing commands.

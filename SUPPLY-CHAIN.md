@@ -66,6 +66,45 @@ Attach the SBOM, signature, and attestation to the release or evidence record
 for that image. The package inventory inside the image is a minimal fallback
 when `syft` is unavailable.
 
+## Rebuild reproducibility
+
+The image is immutable by digest and the package versions are pinned, but
+`apt-get update` still reads the live Debian mirrors. A Debian point release can
+remove an old package version, so a rebuild months later may fail or resolve
+differently. For long-term reproducibility, build from a Debian snapshot or
+retain the exact `.deb` files with their checksums.
+
+An example snapshot source, to validate before adopting:
+
+```dockerfile
+ARG DEBIAN_SNAPSHOT=20261205T000000Z
+RUN rm -f /etc/apt/sources.list.d/debian.sources \
+    && printf 'deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/%s trixie main\n' \
+       "$DEBIAN_SNAPSHOT" > /etc/apt/sources.list.d/debian-snapshot.list
+```
+
+The snapshot timestamp must match the package versions in the Dockerfile. Record
+the resulting image digest whether or not a snapshot is used.
+
+## CI supply chain
+
+The static CI is also pinned:
+
+- `actions/checkout` and `actions/setup-python` are referenced by commit SHA with
+  the release in a comment, not by a moving major tag.
+- The runner is `ubuntu-24.04`, not `ubuntu-latest`.
+- `PyYAML` is version- and hash-pinned in
+  [.github/requirements-ci.txt](.github/requirements-ci.txt) and installed with
+  `pip --require-hashes`.
+- `scripts/check-git-history.sh` downloads a pinned Gitleaks release and verifies
+  its SHA-256 before scanning all reachable history.
+
+Review and update these pins deliberately, for example with Dependabot or a
+manual review of the new release and commit SHA. The CI checks are static: they
+do not contact OpenShift, Let's Encrypt, Cloudflare, build the image, run a TLS
+handshake, or force certificate rotation. A green run proves the repository
+checks passed, not that the deployment was reproduced.
+
 ## Scope
 
 These controls make the diagnostic image reproducible and auditable. They do

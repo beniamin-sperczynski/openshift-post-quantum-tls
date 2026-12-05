@@ -102,9 +102,9 @@ FIPS boundary
 -------------
 - This was not a FIPS-mode deployment. X25519MLKEM768 is a hybrid group that
   OpenShift documents as not FIPS-approved and therefore ignored in FIPS mode.
-- RHEL 10.2's OpenSSL PQ algorithms are in the default provider rather than the
-  FIPS provider. The documented hybrid options for FIPS mode are the P-256 and
-  P-384 ML-KEM groups.
+- RHEL 10.1+ enables post-quantum algorithms in its predefined crypto policies,
+  including the FIPS policy. That is a policy-layer capability; it does not
+  validate this topology or make X25519MLKEM768 FIPS-approved in OpenShift.
 - Do not read this PoC as a FIPS validation. A FIPS deployment needs a separate
   design, validation, and evidence set.
 

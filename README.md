@@ -85,12 +85,16 @@ and package versions are pinned; see [SUPPLY-CHAIN.md](SUPPLY-CHAIN.md).
 README.md                       This overview
 FINAL-SUMMARY.md                Initial versus final state
 EVIDENCE-METHODOLOGY.md         Capture, sanitization, and hash method
-SUPPLY-CHAIN.md                 Image pinning, SBOM, and provenance
+SUPPLY-CHAIN.md                 Image pinning, SBOM, provenance, and CI pins
+RELEASE.md                      Signed release and evidence-signing checklist
 LICENSE                         Apache License 2.0
 NOTICE                          Copyright notice
 .env.example                    Non-secret script parameters
+.gitleaks.toml                  History-scan allowlist for public hashes
 .github/workflows/ci.yml        Static CI checks
+.github/requirements-ci.txt     Hash-pinned PyYAML for CI
 scripts/
+  check-git-history.sh          Pinned Gitleaks history scan
   check-markdown-links.py       Relative Markdown link check
   check-secrets.py              Credential-pattern scan
   check-supply-chain.py         Image and package pin check
@@ -240,6 +244,7 @@ available.
 - [ML-DSA PoC verification](certificates/pqc-verified-20261205T123920Z/live-tls-mldsa.txt)
 - [Default-client negative control](certificates/pqc-verified-20261205T123920Z/live-tls-default-client.txt)
 - [Evidence methodology](EVIDENCE-METHODOLOGY.md)
+- [Release and signing checklist](RELEASE.md)
 
 Each evidence directory includes a `SHA256SUMS` manifest. The methodology page
 explains what was captured, how backend addresses were sanitized, and what the
@@ -254,7 +259,10 @@ ingress default certificates, but a forced production renewal was not run in
 this project.
 
 - `certificates/test-renewal.sh` exercises renewal for the disposable staging
-  Certificate only. It does not test API or ingress hot reload.
+  Certificate only. It does not test API or ingress hot reload. A nonproduction
+  hot-reload procedure is documented in
+  [certificates/DEPLOY.txt](certificates/DEPLOY.txt); it was not executed in the
+  recorded run.
 - `certificates/pqc/renew-leaf.sh` issues a new ML-DSA leaf, updates
   `pqc-poc-tls`, and restarts the diagnostic Deployment.
 - `certificates/pqc/check-expiry.sh` reports the remaining CA and leaf validity.
@@ -266,12 +274,13 @@ this project.
 
 This was not a FIPS-mode deployment. OpenShift documents `X25519MLKEM768` as a
 post-quantum hybrid group that is not FIPS-approved and should be ignored by
-components operating in FIPS mode. RHEL 10.2's OpenSSL PQ algorithms are in the
-default provider rather than the FIPS provider; the P-256 and P-384 ML-KEM
-hybrid groups are the documented hybrid options for FIPS mode.
+components operating in FIPS mode. RHEL 10.1+ enables post-quantum algorithms in
+its predefined crypto policies, including the FIPS policy, but that is a
+policy-layer capability. It does not make this topology FIPS-validated.
 
 Do not infer FIPS validation from this PoC. A FIPS deployment needs a separate
-design, validation, and evidence set.
+design, validation, and evidence set, including the ML-KEM groups that the
+platform documents for FIPS mode.
 
 ## Supply chain
 
@@ -282,7 +291,11 @@ design, validation, and evidence set.
   the manifest with that digest.
 - The image writes a package inventory to
   `/usr/local/share/package-inventory.txt`.
-- Full SBOM and provenance commands, plus the recorded image digest, are in
+- CI actions are pinned by commit SHA, the runner is fixed at `ubuntu-24.04`,
+  PyYAML is version- and hash-pinned, and Gitleaks is downloaded at a pinned
+  version and verified by SHA-256.
+- Full SBOM and provenance commands, the recorded image digest, Debian snapshot
+  guidance, and CI supply-chain details are in
   [SUPPLY-CHAIN.md](SUPPLY-CHAIN.md).
 
 ## Limits
@@ -315,8 +328,11 @@ The service hostnames under `demo.redhat.consulting` are the names used in the
 certificates and transcripts. They are kept so the evidence can be checked
 against the live names.
 
-CI runs a credential-pattern scan and verifies the evidence checksums. See
-[.github/workflows/ci.yml](.github/workflows/ci.yml).
+CI scans the checkout for credential patterns, runs a pinned Gitleaks scan over
+all reachable Git history, and verifies the evidence checksums. See
+[.github/workflows/ci.yml](.github/workflows/ci.yml) and
+[RELEASE.md](RELEASE.md) for the signing checklist. The CI checks are static and
+do not contact the cluster or reproduce the deployment.
 
 ## License
 

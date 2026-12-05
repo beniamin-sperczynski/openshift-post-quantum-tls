@@ -1,0 +1,22 @@
+# Gitleaks configuration for the published history.
+#
+# Two historical files are allowlisted because the default generic-api-key rule
+# matches non-secret, high-entropy text:
+#
+# * certificates/verified-20261205T123145Z/issuer.yaml contains
+#   status.acme.lastPrivateKeyHash, a cert-manager SHA-256 hash of the ACME
+#   account key. It is a public status field, not the key.
+# * certificates/build-initial-assessment.py (historical only) contains long
+#   descriptive strings that the entropy rule treats as API keys.
+#
+# Do not add broad path allowlists for current configuration or scripts. Fix or
+# rotate a real finding instead.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public cert-manager status hash and historical assessment text"
+paths = [
+  '''certificates/verified-20261205T123145Z/issuer\.yaml''',
+  '''certificates/build-initial-assessment\.py''',
+]
