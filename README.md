@@ -67,6 +67,8 @@ Debian 13 provides ML-DSA and runs on the older CPU baseline.
 ```text
 README.md                       This overview
 FINAL-SUMMARY.md                Initial versus final state
+LICENSE                         Apache License 2.0
+NOTICE                          Copyright notice
 certificates/
   FINAL-BASELINE.txt            Completed state and evidence hashes
   BASELINE-FINDINGS.txt         State before any change
@@ -194,3 +196,13 @@ private key is not.
 The service hostnames under `demo.redhat.consulting` are the names used in the
 certificates and transcripts. They are kept so the evidence can be checked
 against the live names.
+
+## License
+
+Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) and
+[NOTICE](NOTICE).
+
+Copyright 2026 The OpenShift Post-Quantum TLS Project Authors.
+
+Red Hat, OpenShift, and Let's Encrypt are trademarks of their respective
+owners. This repository is not an official Red Hat publication.
