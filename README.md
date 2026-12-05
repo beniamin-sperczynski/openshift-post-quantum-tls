@@ -1,8 +1,9 @@
 # OpenShift post-quantum TLS proof of concept
 
-This repository records a completed post-quantum TLS deployment on Red Hat
-OpenShift 4.22.22. The work finished on 5 December 2026. All checks described
-below passed.
+This repository records a post-quantum TLS deployment on Red Hat OpenShift
+4.22.22. The work finished on 5 December 2026. The checks described below passed
+when they were captured. They are reported experimental evidence, not an
+independent live retest.
 
 The test covers two different post-quantum mechanisms:
 
@@ -13,7 +14,8 @@ The test covers two different post-quantum mechanisms:
 
 The public API and ingress certificates are RSA-2048. They provide public trust
 and hybrid ML-KEM key exchange. They do not provide ML-DSA authentication. Only
-the private test route uses ML-DSA.
+the private test route uses ML-DSA. This is a proof of concept, not a production
+PKI.
 
 ## Final result
 
@@ -23,8 +25,9 @@ the private test route uses ML-DSA.
 | `*.apps.demo.redhat.consulting:443` | Let's Encrypt RSA-2048 wildcard | TLS 1.3 `X25519MLKEM768` | RSA-PSS | Public |
 | `pqc-poc.apps.demo.redhat.consulting:443` | Private ML-DSA-65 | TLS 1.3 `X25519MLKEM768` | ML-DSA-65 | Private PoC CA |
 
-cert-manager renews the API and ingress certificates. The ML-DSA certificate is
-issued manually from a private CA.
+cert-manager is configured to renew the API and ingress certificates. A forced
+production renewal was not run; see [Renewal](#renewal). The ML-DSA certificate
+is issued manually from a private CA.
 
 ## Before and after
 
@@ -35,16 +38,29 @@ issued manually from a private CA.
 | Public trust | Failed on the test host's trust store | Public chain verifies |
 | Key exchange | TLS 1.3 `X25519MLKEM768` | TLS 1.3 `X25519MLKEM768` |
 | Post-quantum authentication | None observed | ML-DSA-65 on the private test route |
-| cert-manager | Not installed | Operator 1.21.0, automatic renewal |
+| cert-manager | Not installed | Operator 1.21.0 tested; manifest follows `stable-v1` |
 | Test route | Namespace absent | Deployment and passthrough Route active |
 
 The platform already supported post-quantum key exchange at the start. The work
 added public certificate trust and a working ML-DSA authentication path. The
 detailed comparison is in [FINAL-SUMMARY.md](FINAL-SUMMARY.md).
 
+## Trust boundaries
+
+The public API and ingress terminate TLS on OpenShift with publicly trusted RSA
+certificates. The hybrid group protects key establishment only.
+
+The ML-DSA path is deliberately separate. The application terminates TLS behind
+a passthrough Route, so the OpenShift router forwards the handshake without
+terminating it. The ML-DSA certificate therefore belongs in the pod, not on the
+Route. This is why the public API and ingress can use ordinary Web PKI
+certificates while the private route demonstrates ML-DSA authentication.
+
 ## What was deployed
 
-- Red Hat cert-manager Operator 1.21.0 on the `stable-v1` channel.
+- Red Hat cert-manager Operator 1.21.0 was the tested release. `operator.yaml`
+  follows the moving `stable-v1` channel, so a future install may resolve to a
+  newer release. Review the InstallPlan before approving it.
 - Cloudflare DNS-01 ClusterIssuers, tested first with Let's Encrypt staging.
 - Let's Encrypt RSA certificates for `api.demo.redhat.consulting` and
   `*.apps.demo.redhat.consulting`, stored in `openshift-config` and
@@ -60,15 +76,26 @@ detailed comparison is in [FINAL-SUMMARY.md](FINAL-SUMMARY.md).
 
 The test image uses Debian 13 slim with OpenSSL 3.5.10 instead of UBI10. The
 cluster nodes expose x86-64-v2 without AVX2, and UBI10 requires x86-64-v3.
-Debian 13 provides ML-DSA and runs on the older CPU baseline.
+Debian 13 provides ML-DSA and runs on the older CPU baseline. The Debian base
+and package versions are pinned; see [SUPPLY-CHAIN.md](SUPPLY-CHAIN.md).
 
 ## Repository layout
 
 ```text
 README.md                       This overview
 FINAL-SUMMARY.md                Initial versus final state
+EVIDENCE-METHODOLOGY.md         Capture, sanitization, and hash method
+SUPPLY-CHAIN.md                 Image pinning, SBOM, and provenance
 LICENSE                         Apache License 2.0
 NOTICE                          Copyright notice
+.env.example                    Non-secret script parameters
+.github/workflows/ci.yml        Static CI checks
+scripts/
+  check-markdown-links.py       Relative Markdown link check
+  check-secrets.py              Credential-pattern scan
+  check-supply-chain.py         Image and package pin check
+  check-yaml.py                 YAML parser check
+  verify-evidence.sh            SHA256SUMS verification
 certificates/
   FINAL-BASELINE.txt            Completed state and evidence hashes
   BASELINE-FINDINGS.txt         State before any change
@@ -78,14 +105,18 @@ certificates/
   issuers.yaml                  Let's Encrypt staging and production issuers
   platform-certificates.yaml    API and ingress Certificate resources
   staging-check.yaml            Staging DNS-01 validation Certificate
-  cert-manager-dns-patch.json   Public resolvers for DNS-01 self-checks
+  cert-manager-dns-merge.sh     Merge-aware DNS resolver patch helper
   activate-platform-certificates.py
-                                Backup and platform patch helper
+                                Inspect, prepare, activate, and roll back
   capture-baseline.sh           Read-only pre-change evidence capture
   capture-rollout.sh            Post-change evidence capture
   verify-platform-tls.sh        API, console, OAuth, and backend TLS checks
+  test-renewal.sh               Staging-only cert-manager renewal test
   pqc/
     issue-certificate.sh        Private ML-DSA-65 CA and leaf issuance
+    renew-leaf.sh               Reissue, update the Secret, restart the server
+    check-expiry.sh             CA and leaf expiry report
+    build-and-deploy.sh         Build and deploy by immutable image digest
     workload.yaml               Namespace, Deployment, Service, Route
     container/Dockerfile        OpenSSL 3.5 diagnostic TLS server
     capture-pqc-evidence.sh     PoC evidence capture
@@ -110,6 +141,24 @@ Prerequisites:
 - A trusted Linux administration host. The procedure uses a bastion, but any
   equivalent host works.
 
+The scripts read these environment variables. Defaults match the recorded
+demonstration; replace them for your environment.
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `API_HOST` | `api.demo.redhat.consulting` | API hostname |
+| `APPS_DOMAIN` | `apps.demo.redhat.consulting` | Ingress applications domain |
+| `CONSOLE_HOST` | `console-openshift-console.$APPS_DOMAIN` | Console hostname |
+| `OAUTH_HOST` | `oauth-openshift.$APPS_DOMAIN` | OAuth hostname |
+| `PQC_HOST` | `pqc-poc.$APPS_DOMAIN` | ML-DSA test hostname |
+| `KUBECONFIG` | `$HOME/.kube/config` | Cluster credentials |
+| `EVIDENCE_ROOT` | script directory | Evidence output root |
+| `CAFILE` | `/etc/pki/tls/certs/ca-bundle.crt` | Public trust store |
+| `BACKENDS` | discovered with `oc` | Space-separated API backend IPs |
+
+The same parameters, without secrets, are listed in
+[.env.example](.env.example).
+
 Follow [certificates/DEPLOY.txt](certificates/DEPLOY.txt) in order. The main
 steps are:
 
@@ -117,11 +166,13 @@ steps are:
 2. Store the Cloudflare API token as a Kubernetes Secret.
 3. Validate DNS-01 with Let's Encrypt staging.
 4. Issue the production API and ingress certificates.
-5. Activate the certificates and watch the rollout.
+5. Activate the certificates and watch the rollout. The activation helper runs
+   `inspect`, `prepare`, and `activate` (add `--dry-run` to preview the patches),
+   and `rollback --backup <dir>` restores only the changed fields.
 6. Issue the private ML-DSA certificate.
-7. Build and deploy the diagnostic TLS server.
+7. Build and deploy the diagnostic TLS server by image digest.
 8. Verify both post-quantum operations.
-9. Set up renewal and monitoring.
+9. Exercise renewal in staging or another nonproduction environment.
 
 The completed deployment and evidence paths are in
 [certificates/ROLLOUT-RESULTS.txt](certificates/ROLLOUT-RESULTS.txt).
@@ -155,10 +206,25 @@ openssl s_client -connect pqc-poc.apps.demo.redhat.consulting:443 \
   -groups X25519MLKEM768 -sigalgs mldsa65
 ```
 
-`-sigalgs mldsa65` is required on RHEL. The default crypto policy does not offer
-ML-DSA. Without it, the test server rejects the handshake with "no suitable
-signature algorithm". Browsers do not yet support ML-DSA certificates, so this
-endpoint is for diagnostic TLS clients.
+`-sigalgs mldsa65` is required for the client used in the recorded capture. The
+capture client was OpenSSL 3.5.5. Its `openssl list -signature-algorithms`
+output included ML-DSA-65, but its default TLS signature-algorithm offer did not
+complete the ML-DSA handshake. Explicitly selecting `mldsa65` succeeded.
+
+Current RHEL 10.1+ documentation enables ML-DSA in the standard crypto policies,
+so this is a client-environment observation, not a general RHEL limitation. If
+your client still fails, record the environment before attributing the failure
+to policy:
+
+```bash
+openssl version -a
+update-crypto-policies --show
+openssl list -providers
+openssl list -signature-algorithms
+```
+
+Browsers do not yet support ML-DSA certificates, so this endpoint is for
+diagnostic TLS clients.
 
 The private PoC CA key is not in this repository. If you deploy the PoC
 yourself, point `-CAfile` at the `ca.crt` created on your administration host.
@@ -173,16 +239,68 @@ available.
 - [Post-rollout platform verification](certificates/verified-20261205T123145Z/live-tls.txt)
 - [ML-DSA PoC verification](certificates/pqc-verified-20261205T123920Z/live-tls-mldsa.txt)
 - [Default-client negative control](certificates/pqc-verified-20261205T123920Z/live-tls-default-client.txt)
+- [Evidence methodology](EVIDENCE-METHODOLOGY.md)
 
-Each evidence directory includes a `SHA256SUMS` manifest.
+Each evidence directory includes a `SHA256SUMS` manifest. The methodology page
+explains what was captured, how backend addresses were sanitized, and what the
+hashes do and do not prove. The evidence directories are not modified by the
+documentation, CI, or tooling changes in later commits.
+
+## Renewal
+
+cert-manager is configured to renew the Let's Encrypt Certificates and rewrite
+the same Secrets. OpenShift supports hot reload of API named certificates and
+ingress default certificates, but a forced production renewal was not run in
+this project.
+
+- `certificates/test-renewal.sh` exercises renewal for the disposable staging
+  Certificate only. It does not test API or ingress hot reload.
+- `certificates/pqc/renew-leaf.sh` issues a new ML-DSA leaf, updates
+  `pqc-poc-tls`, and restarts the diagnostic Deployment.
+- `certificates/pqc/check-expiry.sh` reports the remaining CA and leaf validity.
+- Before CA expiry, follow the rollover steps in
+  [certificates/DEPLOY.txt](certificates/DEPLOY.txt) and distribute the new
+  trust anchor before removing the old one.
+
+## FIPS mode
+
+This was not a FIPS-mode deployment. OpenShift documents `X25519MLKEM768` as a
+post-quantum hybrid group that is not FIPS-approved and should be ignored by
+components operating in FIPS mode. RHEL 10.2's OpenSSL PQ algorithms are in the
+default provider rather than the FIPS provider; the P-256 and P-384 ML-KEM
+hybrid groups are the documented hybrid options for FIPS mode.
+
+Do not infer FIPS validation from this PoC. A FIPS deployment needs a separate
+design, validation, and evidence set.
+
+## Supply chain
+
+- The diagnostic image base is pinned by digest in the Dockerfile.
+- The Debian package versions used by the build are pinned.
+- `pqc/workload.yaml` references the recorded image by digest, not `:latest`.
+- `pqc/build-and-deploy.sh` builds, resolves the new image digest, and applies
+  the manifest with that digest.
+- The image writes a package inventory to
+  `/usr/local/share/package-inventory.txt`.
+- Full SBOM and provenance commands, plus the recorded image digest, are in
+  [SUPPLY-CHAIN.md](SUPPLY-CHAIN.md).
 
 ## Limits
 
 This test does not show that the whole platform is post-quantum secure. The
 public certificates are RSA. The ML-DSA path uses a private CA, manual renewal,
-and diagnostic clients. etcd encryption and internal service traffic were not
-re-architected. The endpoint checks describe the TLS terminators reached from
-the test host, not every internal connection or an unseen load balancer backend.
+and diagnostic clients. The server is `openssl s_server`, not a production
+application. Browsers do not yet support ML-DSA certificates, and the private
+CA is not in public trust stores.
+
+The deployment was not run in FIPS mode. etcd encryption and internal service
+traffic were not re-architected. The endpoint checks describe the TLS
+terminators reached from the test host, not every internal connection or an
+unseen load balancer backend.
+
+This repository is a crypto-agility experiment, not a production PKI
+architecture. It does not show that every OpenShift communication path is
+quantum-resistant.
 
 ## Repository contents and secrets
 
@@ -196,6 +314,9 @@ private key is not.
 The service hostnames under `demo.redhat.consulting` are the names used in the
 certificates and transcripts. They are kept so the evidence can be checked
 against the live names.
+
+CI runs a credential-pattern scan and verifies the evidence checksums. See
+[.github/workflows/ci.yml](.github/workflows/ci.yml).
 
 ## License
 

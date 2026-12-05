@@ -3,6 +3,10 @@
 set -euo pipefail
 umask 077
 root=${1:-"baseline-$(date -u +%Y%m%dT%H%M%SZ)"}
+api_host=${API_HOST:-api.demo.redhat.consulting}
+apps_domain=${APPS_DOMAIN:-apps.demo.redhat.consulting}
+console_host=${CONSOLE_HOST:-console-openshift-console.$apps_domain}
+pqc_host=${PQC_HOST:-pqc-poc.$apps_domain}
 mkdir -- "$root" # Refuse to overwrite an existing capture.
 root=$(cd -- "$root" && pwd)
 report="$root/SUMMARY.txt"
@@ -35,10 +39,17 @@ else
   printf 'Cluster configuration: NOT CAPTURED (oc unavailable).\n' >> "$report"
 fi
 if command -v openssl >/dev/null; then
+  capture os-release cat /etc/os-release
+  if [[ -r /etc/redhat-release ]]; then
+    capture redhat-release cat /etc/redhat-release
+  fi
   capture openssl-version openssl version -a
+  if command -v update-crypto-policies >/dev/null; then
+    capture client-policy update-crypto-policies --show
+  fi
   capture client-groups openssl list -tls-groups -tls1_3
   capture client-signatures openssl list -signature-algorithms
-  for endpoint in api.demo.redhat.consulting:6443 console-openshift-console.apps.demo.redhat.consulting:443 pqc-poc.apps.demo.redhat.consulting:443; do
+  for endpoint in "$api_host:6443" "$console_host:443" "$pqc_host:443"; do
     host=${endpoint%:*}
     label=$host
     if command -v getent >/dev/null; then

@@ -83,11 +83,16 @@ Private ML-DSA route
 - Deployment: pqc-poc/pqc-poc, 1/1 Ready
 - Service: pqc-poc, port 443
 - Route: pqc-poc.apps.demo.redhat.consulting, TLS passthrough
-- Image: image-registry.openshift-image-registry.svc:5000/pqc-poc/pqc-tls:latest
+- Image: image-registry.openshift-image-registry.svc:5000/pqc-poc/pqc-tls
   Digest: sha256:af8f0cbf08b71a7723a66559b543967dc167b116788eb04cfc73e1e64ca7ed33
+  The Deployment references the digest, not a mutable tag.
 - Server: openssl s_server in a Debian 13 slim container with OpenSSL 3.5.10.
   The server requires X25519MLKEM768 and does not fall back to classical key
   exchange.
+- Supply chain: the Dockerfile pins the Debian base index digest and the openssl,
+  libssl3t64, and ca-certificates versions, and records a package inventory in
+  the image. No signed SBOM or provenance attestation was published for this
+  run; see SUPPLY-CHAIN.md.
 
 Verification results
 --------------------
@@ -111,13 +116,31 @@ Renewal and operations
   Secrets. OpenShift reloads them through its normal certificate handling.
 - Monitor Certificate Ready status, status.renewalTime, expiry, and the live
   endpoints after renewal. Keep the Cloudflare API token valid.
-- The private PoC certificate has manual renewal. Rerun issue-certificate.sh,
-  update pqc-poc-tls, and restart the Deployment before the 90-day leaf
-  expires.
+- The private PoC certificate has manual renewal. renew-leaf.sh issues a new
+  leaf, updates pqc-poc-tls, and restarts the Deployment; check-expiry.sh reports
+  the remaining CA and leaf validity.
 - The PoC CA key and passphrase remain on the administration host under
   certificates/pqc/private. They are not in this repository and are not uploaded
   to the cluster.
 - A forced production renewal was not run. Renewal scheduling was checked only.
+  test-renewal.sh exercises the disposable staging Certificate; it does not test
+  API or ingress hot reload.
+
+Cert-manager
+------------
+- The tested release was Red Hat cert-manager Operator 1.21.0.
+- The Subscription follows the moving stable-v1 channel, so a later install can
+  resolve to a newer operator. Review the InstallPlan and CSV before approving.
+
+FIPS boundary
+-------------
+- This was not a FIPS-mode deployment.
+- X25519MLKEM768 is a hybrid group that OpenShift documents as not FIPS-approved
+  and that components ignore in FIPS mode.
+- RHEL 10.2's OpenSSL PQ algorithms are in the default provider, not the FIPS
+  provider; the documented hybrid options for FIPS mode are the P-256 and P-384
+  ML-KEM groups.
+- These results are not a FIPS validation.
 
 Limits
 ------
@@ -130,6 +153,16 @@ Limits
   support ML-DSA certificates.
 - The work did not re-architect etcd encryption or internal service traffic.
   It is not a claim that the whole platform is post-quantum secure.
+- The capture client was OpenSSL 3.5.5. Its default signature-algorithm offer did
+  not complete the ML-DSA handshake; explicitly selecting mldsa65 did. This is a
+  client observation, not evidence that RHEL's DEFAULT crypto policy lacks
+  ML-DSA.
+
+Evidence method
+---------------
+Capture, sanitization, and checksum details are in EVIDENCE-METHODOLOGY.md. The
+checksums prove the published sanitized files; they do not prove that the
+original bastion output was never altered before sanitization.
 
 Evidence integrity
 ------------------

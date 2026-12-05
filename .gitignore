@@ -6,6 +6,7 @@
 *.jks
 .env
 .env.*
+!.env.example
 credentials
 credentials.*
 kubeconfig

@@ -37,9 +37,10 @@ controller, webhook, and cainjector deployments to become available. Check:
   oc get crd certificates.cert-manager.io clusterissuers.cert-manager.io
 
 operator.yaml provides an OLM subscription on stable-v1 with manual install-plan
-approval. The initial plan was reviewed for cert-manager-operator.v1.21.0.
-Future operator upgrades need approval. Certificate renewal does not.
-Approve only the intended plan after checking its CSV list.
+approval. The initial plan was reviewed for cert-manager-operator.v1.21.0, the
+tested release. stable-v1 is a moving channel, so a later install can resolve to
+a newer operator. Future operator upgrades need approval. Certificate renewal
+does not. Approve only the intended plan after checking its CSV list.
 
 These instructions assume the controller cluster-resource-namespace is
 cert-manager. Check the deployment arguments. Use that namespace for the
@@ -97,12 +98,16 @@ If issuance fails, check Certificate, CertificateRequest, Order, and Challenge
 events in the affected namespace. Avoid repeated production issuance attempts.
 
 This cluster uses split DNS. Public TXT records were visible externally, but the
-internal DNS view did not return them. Apply the operator-supported
-cert-manager-dns-patch.json to use 1.1.1.1 and 8.8.8.8 for DNS-01 self-checks:
+internal DNS view did not return them. Add the operator-supported public
+resolvers for DNS-01 self-checks with the merge-aware helper:
 
-  oc patch certmanager cluster --type=merge --patch-file=cert-manager-dns-patch.json
+  bash cert-manager-dns-merge.sh --dry-run   # inspect the merged arguments
+  bash cert-manager-dns-merge.sh             # apply
 
-Keep any existing controller overrideArgs when adapting this patch elsewhere.
+The helper reads the current CertManager resource, appends the resolver arguments
+only if they are absent, and keeps unrelated controller overrideArgs. Do not
+apply a whole-array JSON patch: it replaces existing arguments. Adjust
+CERTMANAGER_NAME if the cluster resource is not named cluster.
 
   oc get certificates,certificaterequests,orders,challenges -A
   oc -n openshift-config describe certificate api-letsencrypt
@@ -110,19 +115,29 @@ Keep any existing controller overrideArgs when adapting this patch elsewhere.
 
 4. Configure the platform after both production certificates are Ready
 ----------------------------------------------------------------------
-Save the current configuration for rollback:
+The helper changes only the certificate fields and saves rollback state. Run it
+from this directory on the bastion:
+
+  python3 activate-platform-certificates.py inspect
+  python3 activate-platform-certificates.py prepare
+  python3 activate-platform-certificates.py activate --dry-run
+  python3 activate-platform-certificates.py activate
+
+Use --api-host, --apps-domain, --api-certificate, --ingress-certificate,
+--cafile, and --workdir for another environment. prepare stores the APIServer
+and IngressController JSON plus a private kubeconfig copy under
+certificate-rollout/, and widens the bastion client trust during the switch. If
+the API signer certificate is not in the current kubeconfig, add it with
+--extra-ca path/to/signer.pem. activate replaces an existing entry for
+api.demo.redhat.consulting instead of refusing or duplicating it.
+
+The manual equivalent is below. Keep any other namedCertificates entries and
+unrelated fields. If this name already has an entry, update it; do not add a
+duplicate. Do not configure api-int with this certificate.
 
   mkdir -p backups
   oc get apiserver cluster -o yaml > backups/apiserver.yaml
   oc -n openshift-ingress-operator get ingresscontroller default -o yaml > backups/ingresscontroller.yaml
-
-Edit the API configuration:
-
-  oc edit apiserver cluster
-
-Add this entry under spec.servingCerts.namedCertificates. Keep any other entries
-and all unrelated fields. If this name already has an entry, update it instead
-of adding a duplicate. Do not configure api-int with this certificate.
 
   spec:
     servingCerts:
@@ -131,8 +146,6 @@ of adding a duplicate. Do not configure api-int with this certificate.
             - api.demo.redhat.consulting
           servingCertificate:
             name: api-letsencrypt
-
-Configure the ingress Secret reference:
 
   oc -n openshift-ingress-operator patch ingresscontroller default --type=merge \
     -p '{"spec":{"defaultCertificate":{"name":"ingress-letsencrypt"}}}'
@@ -155,10 +168,14 @@ endpoints with SNI and hostname verification:
 
 If your API load balancer terminates TLS, configure its certificate separately.
 The namedCertificate applies to the kube-apiserver TLS endpoint.
+
 For rollback, restore only the changed namedCertificates entry and
 defaultCertificate field. Keep other live changes. If defaultCertificate was
 absent, remove the field to return to the operator default. Keep the old Secrets
 until endpoint checks pass.
+
+  python3 activate-platform-certificates.py rollback \
+    --backup certificate-rollout/before-switch-<timestamp>
 
 5. Issue and deploy the private PQC certificate
 ----------------------------------------------
@@ -169,6 +186,9 @@ folder. For unattended runs, set PQC_CA_PASSPHRASE_FILE to a mode-0600 file that
 contains the CA passphrase. Do not pass secrets on the command line.
 
   bash pqc/issue-certificate.sh
+
+Override PQC_HOST, PQC_CA_CN, PQC_CA_DAYS, PQC_LEAF_DAYS, or PQC_PRIVATE_DIR for
+another host or lifetime. The defaults match the recorded run.
 
 Keep pqc/private/ and especially ca.key private and backed up. Do not upload the
 CA private key to the cluster. Record the printed certificate directory:
@@ -194,17 +214,26 @@ ships ML-DSA and runs on the lower baseline. Use a UBI10 base only where every
 schedulable build node supports x86-64-v3. No private keys are included in the
 container build context.
 
-  oc -n pqc-poc new-build --name=pqc-tls --binary --strategy=docker --to=pqc-tls:latest
-  oc -n pqc-poc start-build pqc-tls --from-dir=pqc/container --follow --wait
-  oc apply -f pqc/workload.yaml
-  oc -n pqc-poc rollout status deployment/pqc-poc --timeout=300s
-  oc -n pqc-poc get route pqc-poc
+The Dockerfile pins the base index digest and the Debian package versions. Build
+and deploy by digest with the helper:
 
-On later builds, reuse the existing BuildConfig and skip new-build. If the
-internal registry is disabled, build and push the Dockerfile to your own
-registry, then replace the Deployment image and add image pull credentials as
-needed. The workload uses the restricted SCC's assigned UID and fsGroup to read
-the mounted Secret. It does not need privileged or anyuid access.
+  bash pqc/build-and-deploy.sh
+
+It creates the namespace and BuildConfig if needed, builds, resolves the
+imagestream digest, applies workload.yaml with that digest, and waits for the
+rollout. The checked-in Deployment also references the recorded digest. Do not
+deploy the :latest tag. To use a prebuilt image instead, set IMAGE_REFERENCE to
+an @sha256: reference.
+
+If the internal registry is disabled, build and push the Dockerfile to your own
+registry, then deploy that digest with IMAGE_REFERENCE. The workload uses the
+restricted SCC's assigned UID and fsGroup to read the mounted Secret. It does
+not need privileged or anyuid access.
+
+The image writes its package inventory to
+/usr/local/share/package-inventory.txt. SUPPLY-CHAIN.md also documents optional
+syft and cosign steps for an SBOM, signature, and provenance attestation. The
+recorded run kept the image digest but did not publish those artifacts.
 
 7. Verify both post-quantum operations
 -------------------------------------
@@ -216,10 +245,20 @@ From a compatible OpenSSL client that can resolve and reach the Route:
     -CAfile pqc/private/ca.crt -verify_return_error \
     -tls1_3 -groups X25519MLKEM768 -sigalgs mldsa65 </dev/null
 
-RHEL's default crypto policy does not offer ML-DSA, so name mldsa65 explicitly.
-Without it, the server rejects the handshake because no offered signature
-algorithm matches its ML-DSA certificate. Browsers do not yet support ML-DSA
-certificates. This endpoint is for diagnostic TLS clients.
+The capture client was OpenSSL 3.5.5. It listed ML-DSA-65, but its default TLS
+signature-algorithm offer did not complete the handshake; naming mldsa65
+explicitly did. This is a client-environment observation, not a statement that
+RHEL's DEFAULT crypto policy lacks ML-DSA. Current RHEL 10.1+ documentation
+enables ML-DSA in the standard policies. If a client fails, record the
+environment before attributing it to policy:
+
+   openssl version -a
+   update-crypto-policies --show
+   openssl list -providers
+   openssl list -signature-algorithms
+
+Browsers do not yet support ML-DSA certificates. This endpoint is for diagnostic
+TLS clients.
 
 Check certificate verification, the ML-DSA peer signature, and X25519MLKEM768 as
 the negotiated group. Inspect the leaf as well:
@@ -238,24 +277,43 @@ OpenShift uses those Secrets. Monitor Certificate Ready status,
 status.renewalTime, expiry, and the live endpoints after renewal. Keep the
 Cloudflare token valid and watch for issuance errors and token expiry.
 
-The private PoC has manual renewal. Before 90 days, rerun issue-certificate.sh,
-update pqc-poc-tls from the new printed folder, and restart the diagnostic server:
+A forced production renewal was not run. Test renewal scheduling on a disposable
+staging Certificate in a nonproduction namespace:
 
-  oc -n pqc-poc rollout restart deployment/pqc-poc
-  oc -n pqc-poc rollout status deployment/pqc-poc --timeout=300s
+  bash test-renewal.sh
+
+The script refuses an issuer whose name does not contain "staging". It does not
+prove API or ingress hot reload; watch those rollouts separately after a real
+renewal.
+
+The private PoC has manual renewal. Issue a new leaf, update pqc-poc-tls, and
+restart the diagnostic server:
+
+  bash pqc/renew-leaf.sh
+  bash pqc/check-expiry.sh
 
 Reusing the CA avoids redistributing trust for each leaf renewal. Before CA
-expiry, plan a CA rollover and distribute the new trust anchor.
+expiry, plan a CA rollover and distribute the new trust anchor first.
+
+FIPS mode
+---------
+This was not a FIPS-mode deployment. X25519MLKEM768 is not FIPS-approved and is
+ignored by components in FIPS mode. RHEL 10.2's OpenSSL PQ algorithms are in the
+default provider, not the FIPS provider; the documented hybrid options for FIPS
+mode are the P-256 and P-384 ML-KEM groups. Treat a FIPS deployment as a separate design and validation
+exercise.
 
 Validation status
 -----------------
-The procedure was run on OpenShift 4.22.22 on 5 December 2026. The operator
-install, staging check, production issuance, API and ingress activation, ML-DSA
-issuance, image build, and both endpoint checks completed. Results are in
-ROLLOUT-RESULTS.txt and the evidence folders. The completed state is recorded in
-FINAL-BASELINE.txt. A forced production renewal was not run. The staging
-Certificate and Secret were removed after validation; the staging ClusterIssuer
-remains.
+The procedure was run on OpenShift 4.22.22 on 5 December 2026 with cert-manager
+Operator 1.21.0. The operator install, staging check, production issuance, API
+and ingress activation, ML-DSA issuance, image build, and both endpoint checks
+completed. Results are in ROLLOUT-RESULTS.txt and the evidence folders. The
+completed state is recorded in FINAL-BASELINE.txt. A forced production renewal
+was not run. The staging Certificate and Secret were removed after validation;
+the staging ClusterIssuer remains. The deployment was not run in FIPS mode. The
+staging renewal helper and the ML-DSA renewal helpers were added after that run
+and are not part of the recorded evidence.
 
 References
 ----------

@@ -30,13 +30,15 @@ verified end to end.
 | Key exchange | TLS 1.3 `X25519MLKEM768` | TLS 1.3 `X25519MLKEM768` |
 | Public authentication | RSA-PSS | RSA-PSS |
 | Post-quantum authentication | None observed | ML-DSA-65 on the private test route |
-| cert-manager | Not installed | Operator 1.21.0, automatic renewal |
+| cert-manager | Not installed | Operator 1.21.0 tested; subscription follows `stable-v1` |
 | Test route | Namespace absent | Deployment, Service, and passthrough Route active |
-| Renewal | Cluster-managed certificates | Let's Encrypt automatic, ML-DSA manual |
+| Renewal | Cluster-managed certificates | cert-manager scheduled; forced production renewal not exercised |
+| FIPS mode | Not in scope | Still out of scope; hybrid ML-KEM is not FIPS-approved |
 
 ## What changed
 
-- Installed the Red Hat cert-manager Operator 1.21.0 on `stable-v1`.
+- Installed the Red Hat cert-manager Operator 1.21.0 on `stable-v1`. That channel
+  moves; a later install can resolve to a newer operator, so review the InstallPlan.
 - Added Cloudflare DNS-01 ClusterIssuers and validated them with Let's Encrypt
   staging.
 - Issued and activated a Let's Encrypt certificate for
@@ -62,6 +64,10 @@ verified end to end.
   Browsers do not yet support ML-DSA certificates.
 - etcd encryption and internal service traffic were not re-architected. This is
   not a claim that the whole platform is post-quantum secure.
+- The deployment was not run in FIPS mode. `X25519MLKEM768` is not FIPS-approved
+  and is ignored by components in FIPS mode; this is not a FIPS validation.
+- A forced production certificate renewal was not run. Renewal scheduling was
+  checked, and a staging-only test script is provided.
 
 ## Verification
 
@@ -73,8 +79,12 @@ verified end to end.
 | ML-DSA route | `Peer signature type: mldsa65`, `X25519MLKEM768`, `Verify return code: 0` |
 | Default client on ML-DSA route | Handshake failure, as expected without ML-DSA support |
 
-The negative control shows that the ML-DSA route requires a client that can
-offer the ML-DSA signature algorithm. It is not a server failure.
+The negative control shows that the capture client's default TLS
+signature-algorithm offer did not complete the ML-DSA handshake. It is not a
+server failure, and it is not evidence that RHEL's DEFAULT crypto policy lacks
+ML-DSA. The client was OpenSSL 3.5.5; naming `mldsa65` explicitly succeeded. See
+[EVIDENCE-METHODOLOGY.md](EVIDENCE-METHODOLOGY.md) for the client environment and
+known gaps.
 
 ## Evidence
 
@@ -85,7 +95,10 @@ offer the ML-DSA signature algorithm. It is not a server failure.
 - [ML-DSA verification](certificates/pqc-verified-20261205T123920Z/live-tls-mldsa.txt):
   positive test.
 - [Negative control](certificates/pqc-verified-20261205T123920Z/live-tls-default-client.txt):
-  default client without ML-DSA support.
+  default client without an ML-DSA offer.
+- [Evidence methodology](EVIDENCE-METHODOLOGY.md): capture, sanitization, and
+  checksum method, plus known gaps.
 
 Each evidence directory includes a `SHA256SUMS` manifest. The final baseline
-lists the manifest hashes.
+lists the manifest hashes. CI verifies both the manifest contents and the
+recorded manifest hashes.

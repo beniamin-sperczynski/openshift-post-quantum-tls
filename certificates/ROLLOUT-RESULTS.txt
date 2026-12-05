@@ -9,7 +9,9 @@ recorded in FINAL-BASELINE.txt.
 
 Configuration
 -------------
-- Red Hat cert-manager Operator 1.21.0, stable-v1 channel.
+- Red Hat cert-manager Operator 1.21.0 was the tested release, on the stable-v1
+  channel. The Subscription follows that moving channel, so a fresh install may
+  resolve to a later release. Review the InstallPlan and CSV before approving it.
 - Operator upgrades need manual approval. Certificate renewal is automatic.
 - Cloudflare DNS-01 token stored in cert-manager/cloudflare-api-token. The local
   delivery file was removed after installation.
@@ -60,8 +62,9 @@ Private ML-DSA test route
   SHA-256: 26:A9:D4:1A:14:23:14:0E:B8:F9:06:00:1F:E6:A0:8E:21:2C:69:9E:15:F7:5E:A8:44:72:87:93:9B:E1:3D:B7
 - Secret: pqc-poc/pqc-poc-tls. Deployment: pqc-poc/pqc-poc.
   Route: pqc-poc.apps.demo.redhat.consulting, TLS passthrough.
-- Image: image-registry.openshift-image-registry.svc:5000/pqc-poc/pqc-tls:latest
+- Image: image-registry.openshift-image-registry.svc:5000/pqc-poc/pqc-tls
   digest sha256:af8f0cbf08b71a7723a66559b543967dc167b116788eb04cfc73e1e64ca7ed33.
+  The Deployment references the digest, not a mutable tag.
 - Through the router and ingress: peer signature type mldsa65, group
   X25519MLKEM768, hostname verified, Verify return code 0.
 - Evidence: /home/admin/certificate-rollout/pqc-verified-20261205T123920Z
@@ -77,13 +80,33 @@ Client requirements
   hybrid ML-KEM key exchange. They do not provide ML-DSA authentication.
 - The test certificate comes from a private CA. Clients must trust that CA. It is
   not in public trust stores.
-- RHEL's default crypto policy does not offer ML-DSA. OpenSSL clients must opt in:
+- The capture client was OpenSSL 3.5.5. It listed ML-DSA-65 in
+  "openssl list -signature-algorithms", but its default TLS
+  signature-algorithm offer did not complete the ML-DSA handshake. Naming the
+  algorithm explicitly did:
     -sigalgs mldsa65 -groups X25519MLKEM768
-  Without the signature opt-in, the server rejects the handshake with "no
-  suitable signature algorithm". Browsers do not yet support ML-DSA certificates.
-  This endpoint is for diagnostic TLS clients.
+  This is a client-environment observation, not a statement that RHEL's DEFAULT
+  crypto policy lacks ML-DSA. Current RHEL 10.1+ documentation enables ML-DSA in
+  the standard policies. Record the client environment before attributing a
+  failure to policy:
+    openssl version -a
+    update-crypto-policies --show
+    openssl list -providers
+    openssl list -signature-algorithms
+  Browsers do not yet support ML-DSA certificates. This endpoint is for
+  diagnostic TLS clients.
 - The server requires X25519MLKEM768 and does not fall back to classical key
   exchange.
+
+FIPS boundary
+-------------
+- This was not a FIPS-mode deployment. X25519MLKEM768 is a hybrid group that
+  OpenShift documents as not FIPS-approved and therefore ignored in FIPS mode.
+- RHEL 10.2's OpenSSL PQ algorithms are in the default provider rather than the
+  FIPS provider. The documented hybrid options for FIPS mode are the P-256 and
+  P-384 ML-KEM groups.
+- Do not read this PoC as a FIPS validation. A FIPS deployment needs a separate
+  design, validation, and evidence set.
 
 Build note
 ----------
@@ -91,6 +114,12 @@ Build note
   and the nodes expose x86-64-v2 without AVX2. The image uses Debian 13
   trixie-slim with OpenSSL 3.5.10, which supports ML-DSA-65 and X25519MLKEM768
   and builds on this cluster.
+- The Dockerfile pins the base index digest and the openssl, libssl3t64, and
+  ca-certificates versions. build-and-deploy.sh resolves the new image digest
+  and applies the workload with it. The image records its package inventory at
+  /usr/local/share/package-inventory.txt.
+- The recorded run did not publish a signed SBOM or provenance attestation. See
+  SUPPLY-CHAIN.md for the syft and cosign commands to add them.
 
 Renewal
 -------
@@ -99,11 +128,15 @@ OpenShift uses those Secrets. Monitor Certificate Ready status,
 status.renewalTime, expiry, and the live endpoints after renewal. Keep the
 Cloudflare token valid and watch for issuance errors and token expiry.
 
-The private PoC has manual renewal. Before 90 days, rerun issue-certificate.sh,
-update pqc-poc-tls from the new issuance directory, and restart the server:
+A forced production renewal was not run. Renewal scheduling was checked only.
+test-renewal.sh exercises issuance for the disposable staging Certificate; it
+does not test API or ingress hot reload.
 
-  oc -n pqc-poc rollout restart deployment/pqc-poc
-  oc -n pqc-poc rollout status deployment/pqc-poc --timeout=300s
+The private PoC has manual renewal. renew-leaf.sh issues a new leaf, updates
+pqc-poc-tls, and restarts the server. The underlying steps are:
+
+  bash pqc/renew-leaf.sh
+  bash pqc/check-expiry.sh
 
 For unattended issuance, set PQC_CA_PASSPHRASE_FILE to a mode-0600 file. The CA
 key and passphrase stay on the bastion under
@@ -141,3 +174,9 @@ Keep the Cloudflare token valid for renewals. Monitor Certificate Ready status,
 renewalTime, expiry, and the served certificates after rotation. Renewal
 scheduling was checked. A forced production renewal was not run. The existing
 hybrid ML-KEM key-exchange configuration was not changed.
+
+The public API and ingress certificates are RSA-2048. Only key exchange uses
+hybrid ML-KEM; authentication remains classical on those endpoints. The ML-DSA
+path is the separate private Route. The endpoint probes describe the TLS
+terminators reached from the bastion, not every internal connection or an
+unseen load balancer backend.

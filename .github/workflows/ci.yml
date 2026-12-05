@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install YAML parser
+        run: python -m pip install --disable-pip-version-check PyYAML
+
+      - name: Shell syntax
+        run: |
+          find . -name '*.sh' -not -path './.git/*' -print0 |
+            xargs -0 -n1 bash -n
+
+      - name: ShellCheck
+        run: |
+          find . -name '*.sh' -not -path './.git/*' -print0 |
+            xargs -0 shellcheck -S error
+
+      - name: Python syntax
+        run: |
+          find . -name '*.py' -not -path './.git/*' -print0 |
+            xargs -0 -n1 python -m py_compile
+
+      - name: YAML parse and object basics
+        run: python scripts/check-yaml.py
+
+      - name: Relative Markdown links
+        run: python scripts/check-markdown-links.py
+
+      - name: Credential patterns
+        run: python scripts/check-secrets.py
+
+      - name: Supply chain pins
+        run: python scripts/check-supply-chain.py
+
+      - name: Evidence checksums
+        run: bash scripts/verify-evidence.sh
